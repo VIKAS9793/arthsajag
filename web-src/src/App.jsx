@@ -17,6 +17,7 @@ import { getCopy } from "./data/translations.js";
 import {
   buildCleanPageLocation,
   classifyReferrerSource,
+  DEFAULT_GA_TAG_ID,
   initGa4,
   trackGa4Event,
 } from "./utils/analytics.js";
@@ -80,7 +81,7 @@ export function App({ initialRoute = null }) {
 
   // Initialize cookieless Zero-PII GA4 once on mount and record organic search/AI landing scenario
   useEffect(() => {
-    initGa4(import.meta.env?.VITE_GA4_MEASUREMENT_ID);
+    initGa4(import.meta.env?.VITE_GA4_MEASUREMENT_ID || DEFAULT_GA_TAG_ID);
     if (!hasTrackedLandingRef.current) {
       hasTrackedLandingRef.current = true;
       const { referrerDomain, entrySource } = classifyReferrerSource(

@@ -26,6 +26,14 @@ test("prerender emits all 27 multilingual clean routes with SSR HTML, unique can
       html.includes('<meta name="google-site-verification" content="jz6TvIapWs3LK9imvigZfsgs5gm7haQflaumQC70o5M" />'),
       `Missing Google Search Console verification tag in ${entry.path}`,
     );
+    assert.ok(
+      html.includes('https://www.googletagmanager.com/gtm.js?id=GTM-KCG6DWX9'),
+      `Missing GA4 / GTM-KCG6DWX9 script in ${entry.path}`,
+    );
+    assert.ok(
+      html.includes("analytics_storage: 'denied'"),
+      `Missing cookieless Consent Mode v2 default in ${entry.path}`,
+    );
     assert.ok(html.includes(`<link rel="canonical" href="${entry.canonicalUrl}" />`), `Missing canonical in ${entry.path}`);
     assert.ok(/<h1[\s>]/.test(html), `Missing pre-rendered <h1> in ${entry.path}`);
     assert.ok(!html.includes('<div id="root"></div>'), `Empty SSR root found in ${entry.path}`);

@@ -5,8 +5,10 @@
  * without ever collecting PII, financial figures, or setting analytics cookies.
  */
 
-export const MEASUREMENT_ID_PATTERN = /^G-[A-Z0-9]{6,14}$/;
+export const DEFAULT_GA_TAG_ID = "GTM-KCG6DWX9";
+export const MEASUREMENT_ID_PATTERN = /^(G|GT|GTM)-[A-Z0-9]{6,14}$/;
 export const GTAG_SCRIPT_ORIGIN = "https://www.googletagmanager.com/gtag/js";
+export const GTM_SCRIPT_ORIGIN = "https://www.googletagmanager.com/gtm.js";
 
 export const ALLOWED_GA_EVENTS = Object.freeze([
   "page_view",
@@ -194,8 +196,14 @@ export function sanitizeGa4Event(eventName, params = {}) {
   return { eventName, params: sanitized };
 }
 
+export function resolveTagScriptUrl(tagId) {
+  const clean = String(tagId || "").trim();
+  const baseOrigin = clean.startsWith("GTM-") ? GTM_SCRIPT_ORIGIN : GTAG_SCRIPT_ORIGIN;
+  return `${baseOrigin}?id=${encodeURIComponent(clean)}`;
+}
+
 /**
- * Loads Google Tag (`gtag.js`) lazily with Consent Mode v2 denied defaults so
+ * Loads Google Tag (`gtm.js` / `gtag.js`) lazily with Consent Mode v2 denied defaults so
  * ZERO analytics cookies or ad-personalization signals are stored.
  */
 export function initGa4(measurementId) {
@@ -211,26 +219,32 @@ export function initGa4(measurementId) {
     };
   }
 
-  window.gtag("consent", "default", {
-    analytics_storage: "denied",
-    ad_storage: "denied",
-    ad_user_data: "denied",
-    ad_personalization: "denied",
-  });
-  window.gtag("set", "allow_google_signals", false);
-  window.gtag("set", "allow_ad_personalization_signals", false);
-  window.gtag("js", new Date());
-  window.gtag("config", cleanId, {
-    send_page_view: false,
-    allow_google_signals: false,
-    allow_ad_personalization_signals: false,
-    anonymize_ip: true,
-  });
+  const alreadyConfigured = Boolean(
+    document.querySelector(
+      `script[data-arthsajag-ga4="true"], script[src*="googletagmanager.com/"][src*="${cleanId}"]`,
+    ),
+  );
 
-  if (!document.querySelector('script[data-arthsajag-ga4="true"]')) {
+  if (!alreadyConfigured) {
+    window.gtag("consent", "default", {
+      analytics_storage: "denied",
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+    });
+    window.gtag("set", "allow_google_signals", false);
+    window.gtag("set", "allow_ad_personalization_signals", false);
+    window.gtag("js", new Date());
+    window.gtag("config", cleanId, {
+      send_page_view: false,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      anonymize_ip: true,
+    });
+
     const script = document.createElement("script");
     script.async = true;
-    script.src = `${GTAG_SCRIPT_ORIGIN}?id=${encodeURIComponent(cleanId)}`;
+    script.src = resolveTagScriptUrl(cleanId);
     script.setAttribute("data-arthsajag-ga4", "true");
     document.head.appendChild(script);
   }

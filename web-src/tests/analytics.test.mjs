@@ -4,20 +4,27 @@ import {
   bucketObligationCount,
   buildCleanPageLocation,
   classifyReferrerSource,
+  DEFAULT_GA_TAG_ID,
   initGa4,
   isValidMeasurementId,
   resetAnalyticsForTests,
+  resolveTagScriptUrl,
   sanitizeGa4Event,
   trackGa4Event,
 } from "../src/utils/analytics.js";
 
-test("isValidMeasurementId strictly validates GA4 measurement IDs", () => {
+test("isValidMeasurementId strictly validates GA4 measurement IDs and GTM/GT container tags", () => {
+  assert.equal(DEFAULT_GA_TAG_ID, "GTM-KCG6DWX9");
+  assert.equal(isValidMeasurementId("GTM-KCG6DWX9"), true);
+  assert.equal(isValidMeasurementId("GT-KCG6DWX9"), true);
   assert.equal(isValidMeasurementId("G-ABC123456"), true);
   assert.equal(isValidMeasurementId("  G-1A2B3C4D5E "), true);
   assert.equal(isValidMeasurementId("G-XXXXXXXXXX"), true);
   assert.equal(isValidMeasurementId("UA-123456-1"), false);
   assert.equal(isValidMeasurementId("bad<script>"), false);
   assert.equal(isValidMeasurementId(""), false);
+  assert.equal(resolveTagScriptUrl("GTM-KCG6DWX9"), "https://www.googletagmanager.com/gtm.js?id=GTM-KCG6DWX9");
+  assert.equal(resolveTagScriptUrl("G-TEST998877"), "https://www.googletagmanager.com/gtag/js?id=G-TEST998877");
 });
 
 test("buildCleanPageLocation strips query parameters and URL fragments to protect privacy", () => {
@@ -154,6 +161,14 @@ test("initGa4 enforces Consent Mode v2 denied defaults for cookieless operation 
         outcome_bucket: "broken_function",
       },
     });
+
+    // Verify pre-rendered SSR shell script with GTM-KCG6DWX9 avoids injecting a duplicate script tag
+    resetAnalyticsForTests();
+    const gtmScriptCountBefore = appendedScripts.length;
+    globalThis.document.querySelector = (selector) =>
+      selector.includes("GTM-KCG6DWX9") ? { src: "https://www.googletagmanager.com/gtm.js?id=GTM-KCG6DWX9" } : null;
+    assert.equal(initGa4("GTM-KCG6DWX9"), true);
+    assert.equal(appendedScripts.length, gtmScriptCountBefore, "Preloaded GTM script must not duplicate");
   } finally {
     resetAnalyticsForTests();
     globalThis.window = prevWindow;
