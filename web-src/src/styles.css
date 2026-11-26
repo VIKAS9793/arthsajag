@@ -1187,9 +1187,80 @@ button {
   min-height: 44px;
   display: inline-flex;
   align-items: center;
+  gap: 6px;
   color: #f6d57a;
   font-weight: 600;
   text-decoration: underline;
+}
+
+.site-footer__links .footer-report-btn {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(246, 213, 122, 0.55);
+  background: rgba(246, 213, 122, 0.12);
+  color: #fde69c;
+  text-decoration: none;
+}
+
+.site-footer__links .footer-report-btn:hover {
+  background: rgba(246, 213, 122, 0.22);
+  border-color: #f6d57a;
+}
+
+.site-footer__contact {
+  margin-top: 8px !important;
+  font-size: 0.88rem !important;
+}
+
+.site-footer__contact a {
+  color: #f6d57a;
+  font-weight: 600;
+  word-break: break-all;
+}
+
+/* Developer Issue & Content Feedback Dialog */
+.report-mail-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  margin-bottom: 18px;
+}
+
+.report-mail-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.report-mail-card__address {
+  font-weight: 700;
+  font-size: 1.02rem;
+  color: var(--forest);
+  text-decoration: underline;
+  word-break: break-all;
+}
+
+.report-category-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.report-textarea {
+  min-height: 112px;
+}
+
+.report-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
 }
 
 /* Tier-3 Read-Aloud & Visual Money Comparison */
@@ -1332,7 +1403,8 @@ button {
   .field-grid,
   .metrics-summary-grid,
   .helpline-grid,
-  .dos-grid {
+  .dos-grid,
+  .report-category-grid {
     grid-template-columns: 1fr;
   }
 

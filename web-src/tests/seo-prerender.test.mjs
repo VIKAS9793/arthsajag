@@ -25,6 +25,14 @@ test("prerender emits all 27 multilingual clean routes with SSR HTML, unique can
     assert.ok(html.includes(`<link rel="canonical" href="${entry.canonicalUrl}" />`), `Missing canonical in ${entry.path}`);
     assert.ok(/<h1[\s>]/.test(html), `Missing pre-rendered <h1> in ${entry.path}`);
     assert.ok(!html.includes('<div id="root"></div>'), `Empty SSR root found in ${entry.path}`);
+    assert.ok(
+      html.includes('href="mailto:vikassahani17@gmail.com"'),
+      `Missing developer feedback mailto link in footer of ${entry.path}`,
+    );
+    assert.ok(
+      html.includes("footer-report-btn"),
+      `Missing Report Error / Feedback button in footer of ${entry.path}`,
+    );
 
     for (const altLang of SUPPORTED_LANGS) {
       assert.ok(

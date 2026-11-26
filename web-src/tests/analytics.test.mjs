@@ -133,6 +133,23 @@ test("initGa4 enforces Consent Mode v2 denied defaults for cookieless operation 
       route_key: "borrow",
       page_path: "/mr/before-borrowing/",
     });
+
+    const reportEvent = sanitizeGa4Event("report_issue_share", {
+      language: "hi",
+      route_key: "rights",
+      action_name: "mailto_compose_click",
+      outcome_bucket: "broken_function",
+      portal_id: "vikassahani17@gmail.com", // email must be scrubbed by SENSITIVE_VALUE_PATTERNS
+    });
+    assert.deepEqual(reportEvent, {
+      eventName: "report_issue_share",
+      params: {
+        language: "hi",
+        route_key: "rights",
+        action_name: "mailto_compose_click",
+        outcome_bucket: "broken_function",
+      },
+    });
   } finally {
     resetAnalyticsForTests();
     globalThis.window = prevWindow;

@@ -1,16 +1,14 @@
 /**
  * Module: speechReader.js
- * Purpose: Offline-first, cross-platform Web Speech & optional Cloud Neural TTS helper
- *          for English (`en-IN`), Hindi (`hi-IN`), and Marathi (`mr-IN`).
+ * Purpose: 100% client-side, offline-first Web Speech helper (zero paid or free-tier
+ *          cloud API keys) for English (`en-IN`), Hindi (`hi-IN`), and Marathi (`mr-IN`).
  * Architecture (Offline-First, Internet Enhances Rather Than Restricts):
  *   Tier 1: Local on-device OS Web Speech (`hi-IN` / `mr-IN` / `en-IN`, `localService === true`).
- *   Tier 2: Online browser cloud Web Speech (`Google हिन्दी`, `Microsoft Swara/Aarohi`) with
- *           `1500ms` `onstart` stall watchdog and sentence chunking for Chromium's 15s cutoff bug.
- *   Tier 3: Optional configured serverless Google Cloud Neural TTS (`VITE_TTS_ENDPOINT`), strictly
- *           when online + configured + static non-PII copy (`allowCloudFallback === true`).
- *   Tier 4: Universal zero-network fallback converting Devanagari (`hi`/`mr`) via
+ *   Tier 2: Online browser Web Speech (`Google हिन्दी`, `Microsoft Swara/Aarohi`) with
+ *           `1600ms` `onstart` stall watchdog and sentence chunking for Chromium's 15s cutoff bug.
+ *   Tier 3: Universal zero-network fallback converting Devanagari (`hi`/`mr`) via
  *           `devanagariToIndianPhonetic()` for `en-IN` / `en` offline OS voices (e.g., Windows
- *           OneCore Ravi/Heera, Firefox Desktop, Linux) so Hindi/Marathi stays audible everywhere.
+ *           OneCore Ravi/Heera, Firefox Desktop, Linux) so Hindi/Marathi stays audible offline.
  */
 
 import { devanagariToIndianPhonetic, hasDevanagari } from "./devanagariPhonetic.js";
@@ -36,7 +34,6 @@ let activeResetHandler = null;
 let activeTimerId = null;
 let activeWatchdogId = null;
 let activeUtteranceRef = null;
-let activeAudioEl = null;
 let cachedVoices = [];
 let voicesWarmupBound = false;
 
@@ -184,8 +181,8 @@ export function splitSpeechChunks(text, maxChars = MAX_CHUNK_CHARS) {
 export function isSpeechSupported() {
   return (
     typeof window !== "undefined" &&
-    (("speechSynthesis" in window && typeof window.SpeechSynthesisUtterance === "function") ||
-      typeof window.Audio === "function")
+    "speechSynthesis" in window &&
+    typeof window.SpeechSynthesisUtterance === "function"
   );
 }
 
@@ -234,15 +231,6 @@ function clearTimers() {
 function clearActiveReset() {
   clearTimers();
   activeUtteranceRef = null;
-  if (activeAudioEl) {
-    try {
-      activeAudioEl.pause();
-      activeAudioEl.src = "";
-    } catch {
-      // Ignore audio cleanup issues
-    }
-    activeAudioEl = null;
-  }
   if (activeResetHandler) {
     const resetFn = activeResetHandler;
     activeResetHandler = null;
@@ -265,40 +253,9 @@ export function stopSpeaking() {
   }
 }
 
-async function tryConfiguredCloudTts({ text, lang, endpoint, sessionId, onEnd }) {
-  if (!endpoint || !isBrowserOnline() || typeof window.Audio !== "function") return false;
-  try {
-    const res = await fetch(endpoint, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text: text.slice(0, 500), languageCode: resolveSpeechLocale(lang) }),
-    });
-    if (!res.ok || sessionId !== activeSessionId) return false;
-    const data = await res.json();
-    if (!data?.audioContent || sessionId !== activeSessionId) return false;
-
-    const audio = new window.Audio(`data:audio/mp3;base64,${data.audioContent}`);
-    activeAudioEl = audio;
-    audio.onended = () => {
-      if (sessionId !== activeSessionId) return;
-      activeAudioEl = null;
-      activeResetHandler = null;
-      if (onEnd) onEnd();
-    };
-    audio.onerror = () => {
-      if (sessionId !== activeSessionId) return;
-      activeAudioEl = null;
-    };
-    await audio.play();
-    return true;
-  } catch {
-    return false;
-  }
-}
-
 /**
- * Speaks provided UI text with Chromium race-condition protection, Devanagari chunking,
- * stall watchdog, offline phonetic fallback (`en-IN`), and optional online Neural TTS.
+ * Speaks provided UI text locally with Chromium race-condition protection, Devanagari chunking,
+ * stall watchdog, and offline phonetic fallback (`en-IN`). Never invokes remote TTS APIs.
  */
 export function speakText({
   text,
@@ -306,8 +263,6 @@ export function speakText({
   onEnd,
   onUnavailable,
   onModeSelected,
-  allowCloudFallback = false,
-  cloudEndpoint = null,
 }) {
   clearActiveReset();
   activeSessionId += 1;
@@ -319,10 +274,6 @@ export function speakText({
   }
 
   const trimmed = text.trim();
-  const hasSynth =
-    typeof window !== "undefined" &&
-    "speechSynthesis" in window &&
-    typeof window.SpeechSynthesisUtterance === "function";
 
   const finish = () => {
     if (sessionId !== activeSessionId) return;
@@ -342,18 +293,6 @@ export function speakText({
     activeResetHandler = null;
     if (onUnavailable) onUnavailable(reason);
   };
-
-  if (!hasSynth) {
-    if (allowCloudFallback && cloudEndpoint) {
-      if (onModeSelected) onModeSelected("cloud-neural");
-      tryConfiguredCloudTts({ text: trimmed, lang, endpoint: cloudEndpoint, sessionId, onEnd }).then((ok) => {
-        if (!ok) failOut("no_synth");
-      });
-      return true;
-    }
-    failOut("no_synth");
-    return false;
-  }
 
   const synth = window.speechSynthesis;
   const wasActive = Boolean(synth.speaking || synth.pending);
@@ -447,14 +386,6 @@ export function speakText({
         }
       }
 
-      if (allowCloudFallback && cloudEndpoint && isOnline) {
-        tryConfiguredCloudTts({ text: trimmed, lang, endpoint: cloudEndpoint, sessionId, onEnd }).then((ok) => {
-          if (ok && onModeSelected) onModeSelected("cloud-neural");
-          if (!ok) failOut(reason);
-        });
-        return;
-      }
-
       failOut(reason);
     };
 
@@ -534,26 +465,6 @@ export function speakText({
   const launch = () => {
     if (sessionId !== activeSessionId) return;
     if (needsPhoneticFallback) {
-      if (allowCloudFallback && cloudEndpoint && isOnline) {
-        tryConfiguredCloudTts({ text: trimmed, lang, endpoint: cloudEndpoint, sessionId, onEnd }).then((ok) => {
-          if (sessionId !== activeSessionId) return;
-          if (ok) {
-            if (onModeSelected) onModeSelected("cloud-neural");
-            return;
-          }
-          if (onModeSelected) onModeSelected("phonetic-offline");
-          const phoneticText = devanagariToIndianPhonetic(trimmed, lang);
-          startChunkSequence({
-            speechText: phoneticText || trimmed,
-            voiceObj: phoneticVoice,
-            localeTag: phoneticVoice?.lang || "en-IN",
-            rate: 0.88,
-            allowPhoneticRetry: false,
-          });
-        });
-        return;
-      }
-
       if (onModeSelected) onModeSelected("phonetic-offline");
       const phoneticText = devanagariToIndianPhonetic(trimmed, lang);
       startChunkSequence({

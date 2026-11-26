@@ -24,6 +24,8 @@ export const ALLOWED_GA_EVENTS = Object.freeze([
   "clear_exit_click",
   "summary_print_confirm",
   "footer_trust_click",
+  "report_issue_open",
+  "report_issue_share",
 ]);
 
 export const ALLOWED_GA_PARAMS = Object.freeze([

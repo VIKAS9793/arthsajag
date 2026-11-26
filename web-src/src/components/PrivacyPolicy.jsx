@@ -1,10 +1,10 @@
 import { useRef } from "react";
 import { buildPath } from "../data/routes.js";
 import { useModalFocus } from "../utils/useModalFocus.js";
-import { ArrowBackIcon, CloseIcon, ExternalLinkIcon, LockPrivacyIcon } from "./ExpressiveIcons.jsx";
+import { ArrowBackIcon, CloseIcon, ExternalLinkIcon, LockPrivacyIcon, MailFeedbackIcon } from "./ExpressiveIcons.jsx";
 import { ListenButton } from "./ListenButton.jsx";
 
-export function PrivacyPolicy({ copy, lang = "en", mode = "modal", onClose, onNavigate }) {
+export function PrivacyPolicy({ copy, lang = "en", mode = "modal", onClose, onNavigate, onOpenReport }) {
   const closeRef = useRef(null);
   useModalFocus(mode === "modal", closeRef, onClose);
 
@@ -59,6 +59,14 @@ export function PrivacyPolicy({ copy, lang = "en", mode = "modal", onClose, onNa
         </header>
 
         <div className="info-page-body">{blocksContent}</div>
+        {onOpenReport && (
+          <div className="routing-helper__actions no-print" style={{ marginTop: "18px" }}>
+            <button type="button" className="btn-secondary" onClick={onOpenReport}>
+              <MailFeedbackIcon size={17} />
+              <span>{copy.footer.links.reportCorrection}</span>
+            </button>
+          </div>
+        )}
       </article>
     );
   }
@@ -99,9 +107,17 @@ export function PrivacyPolicy({ copy, lang = "en", mode = "modal", onClose, onNa
             <span>{copy.common.openFullPage}</span>
             <ExternalLinkIcon size={15} />
           </a>
-          <button type="button" className="btn-primary" onClick={onClose}>
-            {copy.modals.close}
-          </button>
+          <div className="routing-helper__actions">
+            {onOpenReport && (
+              <button type="button" className="btn-secondary" onClick={onOpenReport}>
+                <MailFeedbackIcon size={17} />
+                <span>{copy.footer.links.reportCorrection}</span>
+              </button>
+            )}
+            <button type="button" className="btn-primary" onClick={onClose}>
+              {copy.modals.close}
+            </button>
+          </div>
         </div>
       </div>
     </div>

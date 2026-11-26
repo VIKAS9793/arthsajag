@@ -27,6 +27,12 @@ import {
 } from "../src/utils/grievanceRouter.js";
 import { checkRuleFreshness, CIC_PORTALS, OFFICIAL_PORTALS, RULES_METADATA } from "../src/data/rulesPack.js";
 import { recordEphemeralOutcome } from "../src/utils/impactPulse.js";
+import {
+  buildDeveloperReportContent,
+  DEVELOPER_EMAIL,
+  REPORT_CATEGORIES,
+  sanitizeReportNote,
+} from "../src/utils/reportFeedback.js";
 import { getCopy } from "../src/data/translations.js";
 
 test("calculateLoanCost matches RBI KFS Annex A IRR behavior (upfront deductions lift true APR)", () => {
@@ -380,7 +386,7 @@ test("speechReader normalizes OS locales, handles offline cloud filtering, split
     assert.equal(hiOnlineMode, "native-cloud");
     assert.equal(mrOnlineMode, "native-cloud");
 
-    // Verify dynamic user copy (allowCloudFallback: false) never sends fetch calls even with cloudEndpoint set
+    // Verify TTS remains 100% on-device across English, Hindi & Marathi with zero network calls
     let fetchCalls = 0;
     const prevFetch = globalThis.fetch;
     globalThis.fetch = async () => {
@@ -391,18 +397,50 @@ test("speechReader normalizes OS locales, handles offline cloud filtering, split
       globalThis.window.speechSynthesis.getVoices = () => [
         { name: "Microsoft Ravi", lang: "en-IN", localService: true },
       ];
-      speakText({
-        text: "हाथ में मिला पैसा 10,000 रुपये",
-        lang: "hi",
-        allowCloudFallback: false,
-        cloudEndpoint: "/.netlify/functions/tts",
-      });
+      speakText({ text: "Check before borrowing", lang: "en" });
       stopSpeaking();
-      assert.equal(fetchCalls, 0, "Dynamic numeric summaries must never upload text to cloud TTS");
+      speakText({ text: "हाथ में मिला पैसा 10,000 रुपये", lang: "hi" });
+      stopSpeaking();
+      speakText({ text: "कर्जाचा एकूण खर्च", lang: "mr" });
+      stopSpeaking();
+      assert.equal(fetchCalls, 0, "On-device TTS must never perform remote API or fetch calls");
     } finally {
       globalThis.fetch = prevFetch;
     }
   } finally {
     globalThis.window = prevWin;
   }
+});
+
+test("developer report feedback builds Zero-PII mailto link to developer mail ID and redacts phone/Aadhaar/PAN", () => {
+  assert.equal(DEVELOPER_EMAIL, "vikassahani17@gmail.com");
+  assert.deepEqual(REPORT_CATEGORIES, [
+    "broken_function",
+    "inappropriate_or_misleading",
+    "rule_or_translation_error",
+    "general_feedback",
+  ]);
+
+  const sanitized = sanitizeReportNote(
+    "APR calc for 50000 wrong; my phone 9876543210, Aadhaar 1234 5678 9012, PAN ABCDE1234F",
+  );
+  assert.ok(sanitized.includes("50000"), "Technical example numbers should remain intact");
+  assert.ok(!sanitized.includes("9876543210"), "Mobile numbers must be redacted");
+  assert.ok(!sanitized.includes("1234 5678 9012"), "Aadhaar-like numbers must be redacted");
+  assert.ok(!sanitized.includes("ABCDE1234F"), "PAN identifiers must be redacted");
+
+  const report = buildDeveloperReportContent({
+    category: "inappropriate_or_misleading",
+    categoryLabel: "Inappropriate or Misleading Content",
+    areaLabel: "Part 4 · Recovery Rules",
+    details: "Found confusing sentence for 9876543210",
+    lang: "hi",
+    routeKey: "rights",
+  });
+
+  assert.equal(report.to, "vikassahani17@gmail.com");
+  assert.ok(report.mailtoHref.startsWith("mailto:vikassahani17@gmail.com?subject="));
+  assert.ok(report.mailtoHref.includes("&body="));
+  assert.ok(!report.mailtoHref.includes("9876543210"), "Mailto draft must not carry redacted mobile number");
+  assert.ok(report.clipboardBundle.includes("To: vikassahani17@gmail.com"));
 });

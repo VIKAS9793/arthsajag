@@ -75,9 +75,16 @@ test("source, content, and styles contain zero banned v1 anti-patterns or PII st
     "semiurban-paying-loan",
     "rural-repayment-pressure",
     "couple-sharing-smartphone",
+    "GOOGLE_TTS_API_KEY",
+    "VITE_TTS_ENDPOINT",
+    "texttospeech.googleapis.com",
+    "generativelanguage.googleapis.com",
+    "api.openai.com",
+    "allowCloudFallback",
   ];
 
   // Scan ALL src files and content packs end-to-end
+  assert.ok(!existsSync(path.join(rootDir, "netlify")), "Paid serverless API proxy directory web-src/netlify must not exist");
   const filesToCheck = [
     ...walkFiles(path.join(rootDir, "src")),
     ...walkFiles(path.join(rootDir, "content")),

@@ -20,6 +20,7 @@ import {
   trackGa4Event,
 } from "./utils/analytics.js";
 import { recordEphemeralOutcome } from "./utils/impactPulse.js";
+import { DEVELOPER_EMAIL } from "./utils/reportFeedback.js";
 import { stopSpeaking } from "./utils/speechReader.js";
 import { BorrowSmartCalculator } from "./components/BorrowSmartCalculator.jsx";
 import { CreditObligationPlanner } from "./components/CreditObligationPlanner.jsx";
@@ -32,6 +33,7 @@ import {
   EmergencyShieldIcon,
   EraseExitIcon,
   LockPrivacyIcon,
+  MailFeedbackIcon,
   SituationExpressiveIcon,
 } from "./components/ExpressiveIcons.jsx";
 import { FaqSection } from "./components/FaqSection.jsx";
@@ -39,6 +41,7 @@ import { FinancialPressureCheck } from "./components/FinancialPressureCheck.jsx"
 import { ListenButton } from "./components/ListenButton.jsx";
 import { PrivacyPolicy } from "./components/PrivacyPolicy.jsx";
 import { RecoveryRightsNavigator } from "./components/RecoveryRightsNavigator.jsx";
+import { ReportFeedbackModal } from "./components/ReportFeedbackModal.jsx";
 import { ScopeBoundariesSection } from "./components/ScopeBoundariesSection.jsx";
 
 function getInitialRoute(initialRouteProp) {
@@ -58,6 +61,7 @@ export function App({ initialRoute = null }) {
   const [routeState, setRouteState] = useState(() => getInitialRoute(initialRoute));
   const [modalOverlay, setModalOverlay] = useState(null); // mid-session overlay so users don't lose typed inputs
   const [urgentOpen, setUrgentOpen] = useState(false);
+  const [reportOpen, setReportOpen] = useState(false);
   const [helperOpen, setHelperOpen] = useState(false);
   const [helperStep, setHelperStep] = useState(1);
   const [clearFeedback, setClearFeedback] = useState(false);
@@ -221,6 +225,16 @@ export function App({ initialRoute = null }) {
     setOutcomeLog((prev) => recordEphemeralOutcome(prev, { journeyId, outcomeBucket }));
   };
 
+  const handleOpenReport = (sourceTrigger = "footer") => {
+    stopSpeaking();
+    setReportOpen(true);
+    trackGa4Event("report_issue_open", {
+      language: lang,
+      route_key: routeKey,
+      action_name: sourceTrigger,
+    });
+  };
+
   const handleClearAndExit = () => {
     stopSpeaking();
     trackGa4Event("clear_exit_click", {
@@ -230,6 +244,7 @@ export function App({ initialRoute = null }) {
     });
     setModalOverlay(null);
     setUrgentOpen(false);
+    setReportOpen(false);
     setHelperOpen(false);
     setHelperStep(1);
     setObligations([]);
@@ -472,6 +487,14 @@ export function App({ initialRoute = null }) {
                 >
                   {copy.footer.links.privacy}
                 </a>
+                <button
+                  type="button"
+                  className="btn-ghost inline-icon-link"
+                  onClick={() => handleOpenReport("home_digest")}
+                >
+                  <MailFeedbackIcon size={17} />
+                  <span>{copy.footer.links.reportCorrection}</span>
+                </button>
               </div>
             </section>
           </section>
@@ -545,10 +568,10 @@ export function App({ initialRoute = null }) {
         )}
 
         {routeKey === "privacy" && (
-          <PrivacyPolicy copy={copy} lang={lang} mode="page" onNavigate={openRoute} />
+          <PrivacyPolicy copy={copy} lang={lang} mode="page" onNavigate={openRoute} onOpenReport={() => handleOpenReport("privacy_page")} />
         )}
         {routeKey === "disclaimer" && (
-          <ScopeBoundariesSection copy={copy} lang={lang} mode="page" onNavigate={openRoute} />
+          <ScopeBoundariesSection copy={copy} lang={lang} mode="page" onNavigate={openRoute} onOpenReport={() => handleOpenReport("disclaimer_page")} />
         )}
         {routeKey === "dosDonts" && (
           <DosDontsSection copy={copy} lang={lang} mode="page" onNavigate={openRoute} />
@@ -564,6 +587,21 @@ export function App({ initialRoute = null }) {
             <strong>{copy.footer.brandLine}</strong>
             <p>{copy.footer.balanceNote}</p>
             <small>{copy.footer.verifiedStamp}</small>
+            <p className="site-footer__contact">
+              <span>{copy.footer.contactLabel} </span>
+              <a
+                href={`mailto:${DEVELOPER_EMAIL}`}
+                onClick={() =>
+                  trackGa4Event("report_issue_share", {
+                    language: lang,
+                    route_key: routeKey,
+                    action_name: "footer_mailto_link",
+                  })
+                }
+              >
+                {DEVELOPER_EMAIL}
+              </a>
+            </p>
           </div>
 
           <nav className="site-footer__links" aria-label={copy.footer.navAria}>
@@ -579,20 +617,46 @@ export function App({ initialRoute = null }) {
             <a href={buildPath(lang, "faq")} onClick={(e) => handleFooterTrustClick(e, "faq")}>
               {copy.footer.links.faq}
             </a>
-            <a href={buildPath(lang, "disclaimer")} onClick={(e) => handleFooterTrustClick(e, "disclaimer")}>
-              {copy.footer.links.reportCorrection}
-            </a>
+            <button
+              type="button"
+              className="footer-report-btn"
+              onClick={() => handleOpenReport("footer_button")}
+            >
+              <MailFeedbackIcon size={17} />
+              <span>{copy.footer.links.reportCorrection}</span>
+            </button>
           </nav>
         </div>
       </footer>
 
       <EmergencyBanner copy={copy} lang={lang} routeKey={routeKey} isOpen={urgentOpen} onClose={() => setUrgentOpen(false)} />
+      <ReportFeedbackModal copy={copy} lang={lang} routeKey={routeKey} isOpen={reportOpen} onClose={() => setReportOpen(false)} />
 
       {modalOverlay === "privacy" && (
-        <PrivacyPolicy copy={copy} lang={lang} mode="modal" onClose={() => setModalOverlay(null)} onNavigate={openRoute} />
+        <PrivacyPolicy
+          copy={copy}
+          lang={lang}
+          mode="modal"
+          onClose={() => setModalOverlay(null)}
+          onNavigate={openRoute}
+          onOpenReport={() => {
+            setModalOverlay(null);
+            handleOpenReport("privacy_modal");
+          }}
+        />
       )}
       {modalOverlay === "disclaimer" && (
-        <ScopeBoundariesSection copy={copy} lang={lang} mode="modal" onClose={() => setModalOverlay(null)} onNavigate={openRoute} />
+        <ScopeBoundariesSection
+          copy={copy}
+          lang={lang}
+          mode="modal"
+          onClose={() => setModalOverlay(null)}
+          onNavigate={openRoute}
+          onOpenReport={() => {
+            setModalOverlay(null);
+            handleOpenReport("disclaimer_modal");
+          }}
+        />
       )}
       {modalOverlay === "dosDonts" && (
         <DosDontsSection copy={copy} lang={lang} mode="modal" onClose={() => setModalOverlay(null)} onNavigate={openRoute} />

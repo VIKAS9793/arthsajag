@@ -18,7 +18,6 @@ export function ListenButton({
   copy,
   compact = false,
   routeKey = "home",
-  allowCloudFallback = true,
 }) {
   const [supported, setSupported] = useState(false);
   const [speaking, setSpeaking] = useState(false);
@@ -33,8 +32,6 @@ export function ListenButton({
 
   if (!supported || !text) return null;
 
-  const cloudEndpoint = allowCloudFallback ? import.meta.env?.VITE_TTS_ENDPOINT || null : null;
-
   const handleToggle = (e) => {
     e.stopPropagation();
     if (speaking) {
@@ -48,8 +45,6 @@ export function ListenButton({
     const started = speakText({
       text,
       lang,
-      allowCloudFallback,
-      cloudEndpoint,
       onModeSelected: (mode) => setTtsMode(mode),
       onEnd: () => setSpeaking(false),
       onUnavailable: () => {

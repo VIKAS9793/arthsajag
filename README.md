@@ -53,7 +53,7 @@ ArthSajag bridges that gap **independently**: we measure product success not by 
 - **Part 2: Managing Loans & Cards (`CreditObligationPlanner`):** Starts clean with zero pre-loaded fake debt, detects close/month-wrap due-date clashes (`30th -> 2nd`), warns on 36% to 48% credit card Minimum-Due traps, and links directly to 1 Free Full Credit Report/year from all 4 credit bureaus (`CIBIL`, `Experian`, `Equifax`, `CRIF`).
 - **Part 3: Payment Strain (`FinancialPressureCheck`):** Non-judgmental 4-signal early-pressure check avoiding new rollover apps + editable/copyable bank Branch Manager & GRO Hardship Letter template in `EN`/`HI`/`MR`.
 - **Part 4: Recovery Boundaries & Complaints (`RecoveryRightsNavigator`):** Applicability Gate routing fake/blackmail apps to `1930` / `Chakshu` / `Sachet` and threats/court notices to `112` / `NALSA` / `Tele-MANAS 14416`, plus live IST 8 AM to 7 PM calling window check, non-guarantor privacy rules, local chronology builder, and RB-IOS 2026 maintainability checker.
-- **Dedicated Trust Pages:** Standalone indexable [**Privacy Policy** (`web-src/src/components/PrivacyPolicy.jsx`)](web-src/src/components/PrivacyPolicy.jsx), [**Legal Disclaimer & No-Liability Terms** (`web-src/src/components/ScopeBoundariesSection.jsx`)](web-src/src/components/ScopeBoundariesSection.jsx), **DOs & DON'Ts**, and **FAQ**.
+- **Dedicated Trust Pages & Developer Reporting:** Standalone indexable [**Privacy Policy** (`web-src/src/components/PrivacyPolicy.jsx`)](web-src/src/components/PrivacyPolicy.jsx), [**Legal Disclaimer & No-Liability Terms** (`web-src/src/components/ScopeBoundariesSection.jsx`)](web-src/src/components/ScopeBoundariesSection.jsx), **DOs & DON'Ts**, **FAQ**, and a Zero-PII **Report Error / Feedback** dialog (`vikassahani17@gmail.com`) for reporting broken functions or misleading content directly by email.
 
 ### What ArthSajag Is NOT (Legal Boundaries)
 - **Not a lender, loan app, broker, settlement agency, or law firm.** Zero commissions, zero leads.
@@ -83,12 +83,11 @@ arthsajag/
 ├── .github/workflows/
 │   └── guardrails-ci.yml          # CI checks for banned files, em dashes, PII sinks, build & tests
 ├── web-src/                       # React 19 + Vite 6 SSR/Prerender web application
-│   ├── .env.example               # Optional VITE_GA4_MEASUREMENT_ID & VITE_TTS_ENDPOINT template
-│   ├── netlify/functions/tts.mjs  # Optional online Neural TTS enhancement (offline works without it)
+│   ├── .env.example               # Optional VITE_GA4_MEASUREMENT_ID telemetry template
 │   ├── src/
-│   │   ├── components/            # 4 journeys, ExpressiveIcons, ListenButton, Privacy, Disclaimer
+│   │   ├── components/            # 4 journeys, ExpressiveIcons, ListenButton, ReportFeedbackModal, Privacy, Disclaimer
 │   │   ├── data/                  # routes.js (27 canonical URLs), rulesPack.js, translations.js
-│   │   └── utils/                 # aprCalculator.js, grievanceRouter.js, speechReader.js, devanagariPhonetic.js, impactPulse.js, analytics.js
+│   │   └── utils/                 # aprCalculator.js, grievanceRouter.js, speechReader.js, devanagariPhonetic.js, impactPulse.js, analytics.js, reportFeedback.js
 │   ├── content/{en,hi,mr}/        # Vernacular bolchal localization packs + SEO route copy
 │   ├── public/                    # robots.txt, manifest, clean logo, 1200x630 OG card & tier3-01..04.png visuals
 │   ├── scripts/                   # prerender.mjs (27 HTML + sitemap + llms.txt) & prepare-sites-build.mjs

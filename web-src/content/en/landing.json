@@ -519,7 +519,7 @@
         { "heading": "2. Strict Browser RAM Processing & Cookieless Aggregate Counts", "text": "All calculators, EMI clash lists, payment strain answers, hardship drafts, and recovery notes stay strictly in temporary device memory while the page is open. We set zero browser cookies, use zero permanent phone storage, and block behavioral ad tracking. When anonymous GA4 statistics are enabled in cookieless mode (analytics storage denied), only non-personal aggregate usage counts (which scenario pages, buttons, and completion steps help borrowers most, without any personal info, IP profiling, or entered rupee numbers) are measured. Refreshing, closing the tab, or tapping Clear & Exit erases your screen immediately." },
         { "heading": "3. Built-In Browser Voice & Shared-Phone Precaution", "text": "Tapping Listen uses your own device browser's built-in speech engine locally without sending your screen inputs to ArthSajag servers. If family members or coworkers share your phone, avoid saving screenshots or PDF printouts where others may see your loan details." },
         { "heading": "4. External Official Government & RBI Links", "text": "Clicking external links to rbi.org.in, cms.rbi.org.in, sachet.rbi.org.in, cybercrime.gov.in, sancharsaathi.gov.in, consumerhelpline.gov.in, NALSA, or credit bureaus opens third-party official websites governed by their own privacy policies." },
-        { "heading": "5. Safe Contact Without Sharing Sensitive Documents", "text": "ArthSajag is an independent non-commercial educational project. Please never send Aadhaar, PAN, bank statements, or loan contract PDFs when reporting a website text error or rule update." }
+        { "heading": "5. Safe Contact Without Sharing Sensitive Documents", "text": "ArthSajag is an independent non-commercial educational project. When emailing vikassahani17@gmail.com to report broken features, misleading content, or rule updates, please never attach or write Aadhaar, PAN, phone number, bank statements, or loan contract PDFs." }
       ]
     },
     "scope": {
@@ -567,17 +567,67 @@
       ]
     }
   },
+  "reportFeedback": {
+    "eyebrow": "Report Issue or Misleading Content",
+    "title": "Share Errors, Broken Functions, or Content Feedback with Developer",
+    "subtitle": "Found a broken button, wrong calculation, voice issue, or inappropriate/misleading explanation? Report it directly via email so we can fix it quickly.",
+    "emailBoxLabel": "Developer Email ID",
+    "copyEmailBtn": "Copy Mail ID",
+    "copiedEmailLabel": "Copied mail ID",
+    "categoryLabel": "1. What do you want to report?",
+    "categories": [
+      {
+        "key": "broken_function",
+        "title": "Broken Feature or Error",
+        "desc": "Button, calculator, Listen audio, or page link not working properly."
+      },
+      {
+        "key": "inappropriate_or_misleading",
+        "title": "Inappropriate or Misleading Content",
+        "desc": "Unsafe, confusing, inappropriate, or misleading guidance shown on screen."
+      },
+      {
+        "key": "rule_or_translation_error",
+        "title": "Wrong RBI Rule or Language Mistake",
+        "desc": "Outdated rule date, portal change, or Hindi/Marathi/English wording error."
+      },
+      {
+        "key": "general_feedback",
+        "title": "Developer Feedback or Suggestion",
+        "desc": "Other helpful feedback to make this tool clearer for borrowers."
+      }
+    ],
+    "areaLabel": "2. Which part of the website?",
+    "areas": [
+      "Current Page / General",
+      "Part 1 · Before Borrowing Calculator",
+      "Part 2 · Manage Loans & Credit Cards",
+      "Part 3 · Payment Pressure & Bank Letter",
+      "Part 4 · Recovery Rules & Complaint Portals",
+      "Read-Aloud Voice (Listen Button)",
+      "Privacy, Legal Disclaimer, FAQ or Helplines"
+    ],
+    "detailsLabel": "3. Briefly explain the error or misleading section",
+    "detailsPlaceholder": "Example: Clicking Listen on Step 2 stopped mid-sentence, OR one line in Privacy/FAQ seems misleading...",
+    "privacyWarning": "Zero Personal Info Rule: Strictly NEVER write your name, phone number, Aadhaar, PAN, bank account, or loan number. Phone/ID numbers are auto-redacted.",
+    "offlineHint": "Works without any external APIs or paid accounts: opens your device mail app directly to vikassahani17@gmail.com (or lets you copy the draft to send via Gmail when online).",
+    "sendMailBtn": "Open Email App & Send to Developer",
+    "copyDraftBtn": "Copy Report Draft & Email ID",
+    "copiedDraftLabel": "Copied draft & vikassahani17@gmail.com",
+    "close": "Close"
+  },
   "footer": {
     "navAria": "Privacy, Legal Disclaimers & Guides",
     "brandLine": "अर्थसजग · ArthSajag — Independent Borrower Awareness",
     "balanceNote": "Educational awareness tools only—not financial/legal advice or debt relief, with zero liability for loan decisions. Borrower rules govern conduct and never cancel valid debt.",
     "verifiedStamp": "RBI rules checked Nov 2026 · Ahead of 1 Jan 2027 RBI RBC updates",
+    "contactLabel": "Report broken feature, error or misleading content on mail:",
     "links": {
       "privacy": "Privacy Policy",
       "scope": "Legal Disclaimer & Liability",
       "dosDonts": "DOs & DON'Ts",
       "faq": "FAQ",
-      "reportCorrection": "Rules Currency & Contact"
+      "reportCorrection": "Report Error / Feedback"
     }
   }
 }

@@ -284,6 +284,16 @@ export function PlusNoteIcon({ size = 17 }) {
   );
 }
 
+export function MailFeedbackIcon({ size = 18 }) {
+  return (
+    <IconBase size={size}>
+      <rect x="3.5" y="5.5" width="17" height="13" rx="2.8" stroke="currentColor" strokeWidth="2" />
+      <path d="m4.8 7.2 7.2 5.2 7.2-5.2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="18.2" cy="6.2" r="2.1" fill="var(--saffron)" stroke="var(--paper)" strokeWidth="1.1" />
+    </IconBase>
+  );
+}
+
 /**
  * M3 Expressive organic shape badge container for Home situation cards.
  */

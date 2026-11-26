@@ -491,7 +491,7 @@ export function BorrowSmartCalculator({
 
           <div className="heading-with-listen" style={{ marginBottom: "8px" }}>
             <span className="field-label">{j.visualBars.summaryListenTitle}</span>
-            <ListenButton text={costSpeechSummary} lang={lang} routeKey={routeKey} copy={copy} compact allowCloudFallback={false} />
+            <ListenButton text={costSpeechSummary} lang={lang} routeKey={routeKey} copy={copy} compact />
           </div>
 
           <div className="metrics-summary-grid">
@@ -596,7 +596,7 @@ export function BorrowSmartCalculator({
                 />
                 <span>{j.headroomTitle}</span>
               </p>
-              <ListenButton text={headroomMsg} lang={lang} routeKey={routeKey} copy={copy} compact allowCloudFallback={false} />
+              <ListenButton text={headroomMsg} lang={lang} routeKey={routeKey} copy={copy} compact />
             </div>
             <p>{headroomMsg}</p>
           </div>

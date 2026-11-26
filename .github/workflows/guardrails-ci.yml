@@ -21,7 +21,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
           cache: npm
           cache-dependency-path: web-src/package-lock.json
 
@@ -29,7 +29,7 @@ jobs:
         run: |
           set -euo pipefail
           tracked=$(git ls-files | grep -vE '(^|/)\.env\.example$' || true)
-          banned_paths='(^|/)(AGENTS\.md|CLAUDE\.md|GEMINI\.md|CURSOR\.md)$|^docs/engineering/|(^|/)\.(agent|agents|gemini|claude|codex|cursor|windsurf|roo)(/|$)|(^|/)node_modules/|(^|/)dist/|(^|/)\.env(\.|$)|scenario-0[1-4]|urban-planning-loan|semiurban-paying-loan|rural-repayment-pressure|couple-sharing-smartphone'
+          banned_paths='(^|/)(AGENTS\.md|CLAUDE\.md|GEMINI\.md|CURSOR\.md)$|^docs/engineering/|(^|/)\.(agent|agents|gemini|claude|codex|cursor|windsurf|roo)(/|$)|(^|/)node_modules/|(^|/)dist/|(^|/)\.env(\.|$)|(^|/)web-src/netlify(/|$)|scenario-0[1-4]|urban-planning-loan|semiurban-paying-loan|rural-repayment-pressure|couple-sharing-smartphone'
           if echo "$tracked" | grep -E -n "$banned_paths"; then
             echo "ERROR: Banned internal workflow, cache, secret, or legacy file tracked in git!"
             exit 1
@@ -59,11 +59,27 @@ jobs:
             console.log(`Verified ${files.length} Markdown/LICENSE files contain zero em dashes.`);
           '
 
-      - name: Scan source & content for anti-patterns, PII sinks & leaked tokens
+      - name: Scan text source & content for anti-patterns, PII sinks & leaked tokens
         run: |
           set -euo pipefail
-          if grep -rnE 'localStorage|sessionStorage|indexedDB|document\.cookie|dangerouslySetInnerHTML|sendBeacon|\*\s*1\.85|#2a1512|handleStoryWheel|brand-reveal|http://|AIza[0-9A-Za-z_-]{20,}|ghp_[0-9A-Za-z]{20,}|AKIA[0-9A-Z]{16}' web-src/src web-src/content web-src/public; then
+          if grep -rnEI \
+            --include='*.js' --include='*.jsx' --include='*.mjs' --include='*.cjs' \
+            --include='*.ts' --include='*.tsx' --include='*.css' --include='*.html' \
+            --include='*.json' --include='*.txt' --include='*.webmanifest' \
+            'localStorage|sessionStorage|indexedDB|document\.cookie|dangerouslySetInnerHTML|sendBeacon|\*\s*1\.85|#2a1512|handleStoryWheel|brand-reveal|http://|GOOGLE_TTS_API_KEY|VITE_TTS_ENDPOINT|texttospeech\.googleapis\.com|generativelanguage\.googleapis\.com|api\.openai\.com|allowCloudFallback|AIza[0-9A-Za-z_-]{20,}|ghp_[0-9A-Za-z]{20,}|AKIA[0-9A-Z]{16}' \
+            web-src/src web-src/content web-src/public web-src/worker; then
             echo "ERROR: Prohibited PII sink, insecure link, token, or banned v1 pattern found!"
+            exit 1
+          fi
+
+      - name: Verify pre-render scripts for PII sinks, banned patterns & tokens (excluding XML namespaces)
+        run: |
+          set -euo pipefail
+          if grep -rnEI \
+            --include='*.js' --include='*.mjs' \
+            'localStorage|sessionStorage|indexedDB|document\.cookie|dangerouslySetInnerHTML|sendBeacon|\*\s*1\.85|#2a1512|handleStoryWheel|brand-reveal|AIza[0-9A-Za-z_-]{20,}|ghp_[0-9A-Za-z]{20,}|AKIA[0-9A-Z]{16}' \
+            web-src/scripts; then
+            echo "ERROR: Prohibited pattern or token found in scripts!"
             exit 1
           fi
 
