@@ -11,10 +11,10 @@
     "test:sites": "node --test tests/sites-worker.test.mjs"
   },
   "dependencies": {
-    "@vitejs/plugin-react": "5.0.4",
+    "@vitejs/plugin-react": "^5.2.0",
     "motion": "^14.14.0",
     "react": "19.2.0",
     "react-dom": "19.2.0",
-    "vite": "6.4.2"
+    "vite": "^6.4.6"
   }
 }
