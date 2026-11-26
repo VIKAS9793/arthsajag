@@ -1,0 +1,17 @@
+{
+  "name": "ArthSajag · Borrower Awareness",
+  "short_name": "ArthSajag",
+  "description": "Free Indian borrower awareness companion in English, Hindi, and Marathi. Check real loan cost, organize EMIs, spot pressure early, and know RBI recovery rights.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f1e8",
+  "theme_color": "#123d2d",
+  "icons": [
+    {
+      "src": "/assets/arthsajag-logo.png",
+      "sizes": "192x192 512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

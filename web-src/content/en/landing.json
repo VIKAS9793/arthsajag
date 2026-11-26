@@ -1,0 +1,583 @@
+{
+  "meta": {
+    "lang": "en",
+    "brandLocal": "अर्थसजग",
+    "brandName": "ArthSajag",
+    "tagline": "Understand your loan. Know your rights.",
+    "promise": "Understand · Plan · Manage · Protect"
+  },
+  "header": {
+    "langAria": "Choose language",
+    "urgentHelp": "Urgent Help",
+    "clearExit": "Clear & Exit",
+    "clearDone": "All details erased"
+  },
+  "seo": {
+    "routes": {
+      "home": {
+        "title": "ArthSajag · Check Real Loan Cost, Weekly/Monthly Kist, EMI & RBI Recovery Rights",
+        "description": "Free, zero-login Indian borrower awareness companion. Compare cash in hand vs total paid back, calculate real RBI KFS APR, organize EMIs, spot payment stress early, and know RBI recovery & 1930 helpline rules."
+      },
+      "borrow": {
+        "title": "Before Borrowing · Cash in Hand, Kist & True RBI KFS APR Calculator | ArthSajag",
+        "description": "Compare cash landing in hand vs total kist/EMI repaid, uncover hidden processing fee + 18% GST and flat-rate traps, check tighter-month home budget fit, and verify the 1-page RBI Key Facts Statement (KFS)."
+      },
+      "manage": {
+        "title": "Manage Running Loans & Credit Cards · EMI Clash, CIBIL Settled vs Closed Rules | ArthSajag",
+        "description": "Map personal loans and credit cards in browser memory only, catch close due-date clashes across month-end wrap, understand credit card minimum-due traps, and check 4 free annual CIBIL/CIC credit report rules."
+      },
+      "pressure": {
+        "title": "EMI Payment Pressure · Early Strain Check & Bank Hardship Letter | ArthSajag",
+        "description": "Spot financial strain early before missed EMIs, avoid instant rollover apps and risky settlement pitches, and copy a plain-language bank/GRO request letter for tenure extension or due-date alignment."
+      },
+      "rights": {
+        "title": "Recovery Calls, Harassment & RBI Ombudsman Rights · 1930, 14448 & RB-IOS 2026 | ArthSajag",
+        "description": "Check live IST 8 AM to 7 PM RBI recovery contact hours, distinguish 1930/Chakshu/Sachet for fake apps vs 30-day GRO and RBI Ombudsman CMS 14448 under RB-IOS 2026, log incidents, and get NALSA/112 exits."
+      },
+      "dosDonts": {
+        "title": "Indian Borrower DOs & DON'Ts Across Loan Lifecycle | ArthSajag",
+        "description": "Practical, RBI-grounded checklist of what borrowers should do and avoid before signing a loan, during tight months, and during recovery calls or bank complaints."
+      },
+      "faq": {
+        "title": "Borrower Rights & Loan Rules FAQ · Arrest Myths, RBI CMS vs Sachet & CIBIL | ArthSajag",
+        "description": "Clear answers on personal loan non-payment vs arrest myths, why RBI Ombudsman complaints get rejected under RB-IOS 2026, RBI CMS vs Sachet, free CIBIL checks, and official government helplines."
+      },
+      "disclaimer": {
+        "title": "Legal Disclaimer, Scope & No-Liability Terms | ArthSajag",
+        "description": "Educational awareness only—not financial, tax, or legal advice. Read scope limits, bank KFS document supremacy, balanced loan responsibility duty, and zero-liability terms."
+      },
+      "privacy": {
+        "title": "Privacy Policy · Zero Personal Data & In-Memory Only Tools | ArthSajag",
+        "description": "ArthSajag collects no Aadhaar, PAN, OTP, phone number, bank login, cookies, or tracking. All calculations run strictly in temporary browser memory and erase on Clear & Exit."
+      }
+    }
+  },
+  "home": {
+    "eyebrow": "Free · No Login · Nothing Saved on Phone",
+    "title": "What brings you here today?",
+    "subtitle": "Pick your situation or tap Listen. No sign-up, no phone number—everything stays only on your screen.",
+    "notSureBtn": "Not sure where to start? Answer 2 quick questions",
+    "notSureHide": "Close helper",
+    "helperQ1": "1. Are you thinking about taking a new loan, or already dealing with a loan or card?",
+    "helperOptNew": "Thinking of taking a loan",
+    "helperOptExisting": "Already have a loan or card",
+    "helperQ2": "2. What is worrying you most right now?",
+    "helperOptOrganize": "Tracking monthly EMIs, dates, or loan record (credit report)",
+    "helperOptPressure": "Paying feels tight, or I might miss / missed an installment",
+    "helperOptHarassment": "Recovery calls, threats, fake app blackmail, or bank complaint",
+    "trustNote": "ArthSajag is not a bank, loan app, settlement agent, or lawyer. We never give loans, take commissions, or ask for personal details.",
+    "situations": [
+      {
+        "id": "01",
+        "key": "borrow",
+        "badge": "Before Borrowing",
+        "title": "Thinking of taking a loan",
+        "summary": "Check cash in hand vs total paid back before signing.",
+        "action": "Check real cost",
+        "image": "/visuals/landing/tier3-01-before-borrow.png",
+        "imageAlt": "Small-town shopkeeper weighing rupee notes in hand against heavy coin stack on a scale"
+      },
+      {
+        "id": "02",
+        "key": "manage",
+        "badge": "Managing Loans & Cards",
+        "title": "Paying loans or credit cards",
+        "summary": "See monthly EMIs, close payment dates, and free credit report rules.",
+        "action": "Plan my dates",
+        "image": "/visuals/landing/tier3-02-manage-credit.png",
+        "imageAlt": "Shopkeeper couple looking at a calendar with two circled clashing dates beside coin piles"
+      },
+      {
+        "id": "03",
+        "key": "pressure",
+        "badge": "Money Feels Tight",
+        "title": "Paying feels hard or missed an installment",
+        "summary": "Spot strain early, avoid trap apps, and write to your bank.",
+        "action": "Check & prepare",
+        "image": "/visuals/landing/tier3-03-repayment-pressure.png",
+        "imageAlt": "Concerned rural couple beside an emptying clay gullak, grain sack, and medicine bottle"
+      },
+      {
+        "id": "04",
+        "key": "rights",
+        "badge": "Recovery & Complaints",
+        "title": "Recovery calls or complaint",
+        "summary": "Stop threats and bad calls, save proof, and pick the right complaint site.",
+        "action": "Know my rights",
+        "image": "/visuals/landing/tier3-04-know-rights.png",
+        "imageAlt": "Woman holding a sun shield blocking late-night ringing phone calls"
+      }
+    ]
+  },
+  "common": {
+    "backToSituations": "Pick another problem",
+    "backHome": "Back to Home",
+    "openFullPage": "Open standalone page",
+    "stepLabel": "Step",
+    "ofLabel": "of",
+    "nextStep": "Next step",
+    "prevStep": "Previous",
+    "listenBtn": "Listen",
+    "stopListening": "Stop",
+    "voiceUnavailable": "Browser audio voice is not active right now. Open in Chrome, Edge, or enable device Text-to-Speech.",
+    "privacyBanner": "Nothing entered here leaves your device or is saved after you close or tap Clear & Exit.",
+    "printSummary": "Print / Save Summary",
+    "copyText": "Copy Letter",
+    "copied": "Copied",
+    "sharedDeviceTitle": "If others also use this phone",
+    "sharedDeviceWarning": "If family members or others also use this phone, saving a PDF or screenshot can expose your loan situation. Use Clear & Exit when finished.",
+    "confirmSave": "Proceed to Print / Save",
+    "cancel": "Cancel",
+    "sourceLabel": "Official Source",
+    "verifiedLabel": "Last checked",
+    "scopeCaveatLabel": "Important limit",
+    "inlineToolDisclaimer": "Educational estimate only—not financial, tax, or legal advice. Always check your bank's signed Key Facts Statement (KFS) and live circulars at rbi.org.in before deciding. ArthSajag carries no liability for financial or borrowing losses.",
+    "stalenessNotice": "Notice: New RBI bank and recovery rules start on 1 Jan 2027. Please check rbi.org.in for the latest rules before acting."
+  },
+  "urgentDrawer": {
+    "title": "Urgent Support & Official Helplines",
+    "subtitle": "All listed helplines are free, private Government of India or RBI public services. Not being able to pay a personal loan or card (without pledging gold or property) is a civil money matter—not a crime for police arrest.",
+    "close": "Close",
+    "cards": [
+      {
+        "badge": "24x7 Emotional & Crisis Support",
+        "title": "Tele-MANAS (Ministry of Health)",
+        "number": "14416",
+        "tel": "14416",
+        "desc": "Free, private 24-hour phone support across India if worry or fear feels too heavy. Alt: 1800-891-4416."
+      },
+      {
+        "badge": "24x7 Counseling (13 Languages)",
+        "title": "KIRAN Mental Health Helpline",
+        "number": "1800-599-0019",
+        "tel": "18005990019",
+        "desc": "Free toll-free support to talk calmly in 13 Indian languages."
+      },
+      {
+        "badge": "Fake Loan Apps & Blackmail",
+        "title": "National Cyber Crime Helpline",
+        "number": "1930",
+        "tel": "1930",
+        "url": "https://cybercrime.gov.in",
+        "urlLabel": "cybercrime.gov.in",
+        "desc": "Report fake loan apps, edited/fake photo threats, or money blackmail right away. Never pay blackmailers."
+      },
+      {
+        "badge": "Banks & Licensed Loan Companies (NBFCs)",
+        "title": "RBI Complaint Officer — Ombudsman (CMS)",
+        "number": "14448",
+        "tel": "14448",
+        "url": "https://cms.rbi.org.in",
+        "urlLabel": "cms.rbi.org.in",
+        "desc": "Free complaint if your bank's Complaint Officer (GRO) does not solve it in 30 days, or rejects it (file within 90 days)."
+      },
+      {
+        "badge": "Consumer Complaints",
+        "title": "National Consumer Helpline (NCH)",
+        "number": "1915",
+        "tel": "1915",
+        "url": "https://consumerhelpline.gov.in",
+        "urlLabel": "consumerhelpline.gov.in",
+        "desc": "File and track a consumer complaint against unfair service before going to court."
+      },
+      {
+        "badge": "Free Legal Aid (Court / Notices)",
+        "title": "NALSA / District Legal Services",
+        "url": "https://nalsa.gov.in/legal-aid/",
+        "urlLabel": "nalsa.gov.in/legal-aid",
+        "desc": "Free lawyer help for eligible citizens facing a court notice, property seizure notice (SARFAESI), or recovery court paper."
+      }
+    ]
+  },
+  "journey1": {
+    "eyebrow": "Part 1 · Before Taking a Loan",
+    "title": "Check how much cash you get vs how much you pay back",
+    "subtitle": "You don't need to know interest formulas. Enter the cash landing in your hand and each installment (kist) asked—we will show the extra money you pay back.",
+    "steps": ["Check Who Gives Loan", "Cash vs Total Paid", "Home Budget Fit", "4 Checks Before Signing"],
+    "lenderStepTitle": "1. Who is offering this loan?",
+    "lenderTypes": [
+      { "id": "bank_nbfc", "label": "Bank or RBI-licensed Loan Company (NBFC)", "note": "Must give a 1-page summary sheet (Key Facts Statement / KFS) showing full yearly cost (APR) before you sign." },
+      { "id": "app", "label": "Mobile loan app", "note": "Check which RBI-licensed bank or NBFC backs the app, and confirm money flows directly from their bank account." },
+      { "id": "unknown", "label": "WhatsApp / SMS link or app asking for contacts & photos", "note": "Danger: Real bank apps cannot touch your phone contacts or photo gallery. Check on RBI Sachet before sharing Aadhaar, PAN, or selfie." }
+    ],
+    "unknownWarningTitle": "Pause before sharing Aadhaar or PAN",
+    "unknownWarningBody": "Never install app files sent on WhatsApp or SMS, and never allow access to contacts or photos. Check the company on RBI or report fake apps on RBI Sachet.",
+    "portals": {
+      "rbiCheck": "Check RBI-licensed banks & NBFCs (rbi.org.in)",
+      "sachetReport": "Report suspicious / fake app (sachet.rbi.org.in)"
+    },
+    "modeLabel": "How do you know the loan terms?",
+    "modeOfferBtn": "By Cash in Hand & Installment (Simple)",
+    "modeKfsBtn": "From Bank Sheet (KFS) or Interest %",
+    "sanctionedLabel": "Original loan amount written on paper (₹)",
+    "inHandInputLabel": "Cash you actually get in your hand / bank (₹)",
+    "kistAmountLabel": "Each installment (kist) you pay (₹)",
+    "kistCountLabel": "How many installments in total?",
+    "freqLabel": "How often do you pay?",
+    "freqOptions": {
+      "monthly": "Every month",
+      "fortnightly": "Every 15 days",
+      "weekly": "Every week"
+    },
+    "deductionLossLabel": "Money cut before giving you cash",
+    "visualBars": {
+      "title": "Visual comparison: What you get vs What you pay back",
+      "inHand": "Cash you actually get",
+      "totalReturned": "Total cash you pay back",
+      "extraPaid": "Extra money paid (interest + fees)",
+      "currencyWord": "rupees",
+      "summaryListenTitle": "Hear your cash received vs total paid comparison"
+    },
+    "principalLabel": "Loan amount written on paper / principal (₹)",
+    "rateLabel": "Quoted interest rate (% per year)",
+    "tenureLabel": "How many months (tenure)",
+    "rateTypeLabel": "How interest is quoted",
+    "reducingLabel": "Interest only on remaining loan (Reducing — standard)",
+    "flatLabel": "Interest on full starting loan every month (Flat rate)",
+    "feeLabel": "File / processing charge (%)",
+    "otherFeesLabel": "Other starting fees or insurance cut (₹)",
+    "installmentLabel": "Each installment",
+    "emiLabel": "Monthly EMI",
+    "monthlyEquivalentSub": "Monthly burden ≈ ₹{emi}",
+    "installmentCountFormat": "{count} payments · {freq}",
+    "netInHandLabel": "Cash you get in hand",
+    "deductionsSub": "after fees + 18% govt tax (GST)",
+    "trueAprLabel": "Real yearly cost (KFS APR)",
+    "notApplicable": "not calculable",
+    "totalPaidLabel": "Total paid back",
+    "extraCostLabel": "Extra money paid above cash received",
+    "flatAlertTitle": "Flat-rate truth",
+    "flatAlertBody": "A {rate}% flat rate really costs like a {eqRate}% normal bank rate—and adding starting cuts makes the real yearly cost (APR) {apr}%.",
+    "surplusLabel": "In a slow or low-income month, how much money is left after food, rent, school, and medicine? (₹)",
+    "existingEmiLabel": "Existing monthly EMIs already running (₹)",
+    "headroomTitle": "Will this fit your home budget?",
+    "headroomStates": {
+      "comfortable": "Fits your budget: all monthly EMIs take {share}% of your left-over money, leaving ₹{buffer} for surprises.",
+      "tight": "Very tight fit: all EMIs take {share}% of your left-over money (only ₹{buffer} left). Even one unexpected bill can hurt.",
+      "strained": "Too heavy for your home budget: EMIs leave little or minus room (₹{buffer}). Take a smaller loan, ask for more months, or wait."
+    },
+    "kfsChecklistTitle": "Check these 4 things on the bank's 1-page sheet (KFS) before signing",
+    "kfsItems": [
+      "Did I receive the 1-page Key Facts Statement (KFS) in writing before money is sent?",
+      "Does the yearly cost (APR) on the sheet include file charges, 18% GST, and any insurance add-ons?",
+      "How many days is the Cooling-Off window if I want to cancel and return original cash + interest for days used?",
+      "Are early-closing fines (foreclosure) zero? (RBI bans early-closing fines on individual loans with changing rates.)"
+    ],
+    "pulsePrompt": "After seeing these numbers, what are you planning to do?",
+    "pulsePause": "Pause / check another offer or ask for lower fees",
+    "pulseClear": "Proceeding with full KFS cost clear",
+    "pulseSavedNote": "Noted for this visit only—no name or personal detail is saved.",
+    "sourceText": "RBI Master Direction on Key Facts Statement (KFS) & Digital Lending Directions, 2025.",
+    "caveatText": "Simple guide estimate only; the signed 1-page KFS sheet from your bank is final.",
+    "staticGuideTitle": "Key things to check before taking any bank, NBFC, or app loan",
+    "staticGuidePoints": [
+      "Compare net cash landing in your hand against the total rupees you pay back across every weekly, fortnightly, or monthly kist.",
+      "Flat-rate quotes appear cheap on posters (for example 15% flat) but cost roughly double in real reducing terms plus upfront fee + 18% GST cuts.",
+      "Every RBI-regulated Bank, NBFC, and app must hand over a 1-page Key Facts Statement (KFS) with true all-in APR and Cooling-Off window before signing."
+    ]
+  },
+  "journey2": {
+    "eyebrow": "Part 2 · Managing Running Loans & Cards",
+    "title": "See your EMIs, close dates & free credit report rules clearly",
+    "subtitle": "Starts empty with no fake loans. List your personal loans and credit cards safely on screen—no SMS reading, no bank login.",
+    "sampleBtn": "Try with an example",
+    "clearListBtn": "Clear list",
+    "emptyTitle": "No loans or cards added yet",
+    "emptyHint": "Add your running loans or cards below, or tap 'Try with an example' to see how close-date warnings work.",
+    "sampleItems": [
+      { "id": "ex1", "name": "Personal Loan", "emi": 5500, "dueDay": 30, "type": "loan" },
+      { "id": "ex2", "name": "Mobile App Loan", "emi": 2800, "dueDay": 2, "type": "loan" },
+      { "id": "ex3", "name": "Credit Card Minimum Due", "emi": 2200, "dueDay": 15, "type": "card" }
+    ],
+    "totalOutflowLabel": "Total monthly EMI / card payment",
+    "countSuffix": "running loans / cards",
+    "clashTitle": "Two payments fall very close together",
+    "clashDesc": "{first} (date {d1}) and {second} (date {d2}) fall within {gap} days (₹{sum} total). Even a small delay in income can bounce both and charge double late fees.",
+    "clashTip": "Ask your bank or loan company to shift one payment date 4–5 days after income arrives (most banks let you shift a payment date once during a loan).",
+    "cardTrapTitle": "Credit card minimum-due warning",
+    "cardTrapBody": "Paying only 'Minimum Amount Due' stops a late fee on paper, but very heavy interest (often 36%–48% a year) piles up on the full bill and you lose interest-free days.",
+    "addTitle": "Add a running personal loan or credit card",
+    "namePlaceholder": "Loan or card label (no account number needed)",
+    "typeLoan": "Personal / App Loan",
+    "typeCard": "Credit Card",
+    "emiPlaceholder": "Monthly EMI / Due (₹)",
+    "dayPlaceholder": "Payment Date (1-31)",
+    "addBtn": "Add",
+    "removeBtn": "Remove",
+    "colName": "Loan or card name",
+    "colEmi": "Monthly EMI",
+    "colDay": "Due Date",
+    "colAction": "Action",
+    "dueDayFormat": "Date {day} every month",
+    "cicTitle": "Your 1 free yearly loan record (Credit Report) & Closed vs. Settled rule",
+    "freeReportPrefix": "Free yearly report:",
+    "cicRules": [
+      "Checking your own credit report is a safe self-check and never lowers your score. RBI entitles you to 1 Free Full Credit Report (FFCR) every year from each of the 4 bureaus.",
+      "'Closed' vs 'Settled': Paying in full marks your loan 'Closed'. Paying less via settlement marks it 'Settled' for up to 7 years and blocks most future loans.",
+      "Wrong mark on your CIBIL or credit report? Complain to both the bank and the credit report company first; if not fixed in 30 days, file free on RBI Ombudsman (CMS)."
+    ],
+    "bridgePrompt": "Paying on time, yet money feels tight?",
+    "bridgeBtn": "Check early financial pressure",
+    "sourceText": "RBI rules for Credit Report Companies (CIC) & 1 free annual report right.",
+    "caveatText": "Keep your own bank receipts and final loan-closed letter (NOC); ArthSajag never reads your bank or bureau account.",
+    "staticGuideTitle": "Credit report (CIBIL) and EMI date rules every Indian borrower should know",
+    "staticGuidePoints": [
+      "You can safely check your own credit score anytime without lowering it, and get 1 Free Full Credit Report (FFCR) per calendar year from TransUnion CIBIL, Experian, Equifax, and CRIF High Mark.",
+      "Always aim for 'Closed' status by paying full contractual dues rather than 'Settled', which negatively affects borrowing eligibility for up to 7 years."
+    ]
+  },
+  "journey3": {
+    "eyebrow": "Part 3 · When Paying Feels Hard",
+    "title": "Spot money strain early & write to your bank",
+    "subtitle": "Paying on time by draining savings or borrowing from family is still heavy financial strain—not personal failure. Let's look at safer options calmly.",
+    "statusLabel": "What is your payment status right now?",
+    "statusCurrent": "Paying on time, but struggling",
+    "statusAtRisk": "Next installment may bounce / already missed",
+    "trustLine": "Private check on your screen only. Nothing is recorded on any server.",
+    "questions": [
+      { "key": "savings", "text": "1. Are you using emergency savings, gold, or household funds to pay monthly installments?" },
+      { "key": "borrowNew", "text": "2. Have you borrowed from family/friends, or taken a new loan/card to pay an older installment?" },
+      { "key": "cutEssentials", "text": "3. Have you had to cut food, medicines, or children's school expenses to pay EMIs?" },
+      { "key": "dateAnxiety", "text": "4. Do different payment dates cause ongoing worry about bounce penalties?" }
+    ],
+    "yes": "Yes",
+    "no": "No",
+    "linkedFromJ2": "Loans mapped from your planner: ₹{total}/month across {count} items.",
+    "levels": {
+      "none": {
+        "title": "Manageable flow based on your answers",
+        "body": "No heavy strain signs checked right now. Keeping a small emergency cushion and well-spaced payment dates helps handle sudden bills."
+      },
+      "early": {
+        "title": "Early financial strain while paying on time",
+        "body": "You are paying on time, but draining savings or cutting food/medicine shows your monthly EMI is heavier than your safe home budget."
+      },
+      "high": {
+        "title": "Heavy money pressure — pause new costly borrowing",
+        "body": "Taking a new loan to pay old EMIs makes debt grow very fast. Writing early to your bank or loan company is safer than taking an instant app loan or paying a settlement agent."
+      }
+    },
+    "missedNoteTitle": "What happens if an installment is late (and traps to avoid)",
+    "missedPoints": [
+      "What can happen: bounce charge plus a clear fixed late fee (RBI bans hidden interest-on-interest fine) and late mark on your credit report.",
+      "What NOT to do: never borrow from an unverified instant app to pay an EMI, and be careful of paid settlement agents telling you to stop paying for 3–6 months without explaining the 7-year 'Settled' tag.",
+      "What you CAN ask: write to ask for more time (smaller EMIs), a short break, or moving the payment date after salary/income day. Note: changing terms is decided by the bank—it is not guaranteed."
+    ],
+    "draftTitle": "Ready Letter to Your Bank (Copy & Edit)",
+    "draftSubtitle": "Fill in the [bracket] spots and send to your bank's Branch Manager and Complaint Officer (GRO) before or right after a missed payment—keep a copy or receipt.",
+    "draftBody": "Subject: Request for Smaller EMI / More Time – Loan No: [Write Loan Number Only]\n\nDear Branch Manager / Complaint Officer (GRO),\n\nI am facing temporary money difficulty due to [brief reason: illness / lower work / salary delay]. With essential home costs, my current monthly EMI has become difficult to manage.\n\nI want to continue repaying my loan honestly. Could you please review my loan for more months so the installment is smaller, or shift the due date to [date after income]?\n\nPlease share available options, revised schedule, and any charges in writing.\n\nThank you,\n[Your Name & Registered Phone]",
+    "bridgeRightsBtn": "Facing bad recovery calls or bank ignored you? Know Rights & Complaint Site",
+    "sourceText": "RBI Fair Practices Code & Late Fee guidelines; Dvara household debt research.",
+    "caveatText": "Changing EMIs or giving extra time depends on your bank's policy—it is not guaranteed. Your duty to repay the valid loan continues.",
+    "staticGuideTitle": "Early steps when monthly loan repayments become hard",
+    "staticGuidePoints": [
+      "Never roll over an overdue bank EMI using a high-cost unregistered instant loan app.",
+      "Send a clear written request to your bank manager and Grievance Redressal Officer (GRO) asking for due-date alignment or tenure extension, and save the reply."
+    ]
+  },
+  "journey4": {
+    "eyebrow": "Part 4 · Recovery Rules & Where to Complain",
+    "title": "See which rules protect you, save proof & pick the right complaint site",
+    "subtitle": "Over 1 lakh RBI complaints were rejected last year because people skipped steps or picked the wrong portal. Answer 2 quick questions first.",
+    "triageTitle": "Step 1 · Quick Check (Who gave the loan & what is happening?)",
+    "lenderLabel": "Who gave this loan?",
+    "lenderOptions": [
+      { "id": "bank_nbfc_card", "label": "Bank, RBI-licensed Loan Company (NBFC), or Credit Card" },
+      { "id": "regulated_dla", "label": "Mobile Loan App linked to a Bank / Loan Company (NBFC)" },
+      { "id": "unregistered_app", "label": "Unknown / Unregistered instant loan app" },
+      { "id": "mfi_coop_informal", "label": "Group Loan (MFI), Co-op Society, or local moneylender (Sahukar)" }
+    ],
+    "urgencyLabel": "Are any of these serious things happening right now?",
+    "urgencyOptions": [
+      { "id": "none", "label": "None of these (normal calls, billing, or NOC closure problem)" },
+      { "id": "blackmail_contacts", "label": "App threatening fake/edited photos or calling my contacts" },
+      { "id": "physical_threat", "label": "Threats of physical harm, or someone pretending to be police or judge" },
+      { "id": "court_sarfaesi", "label": "Received a Court paper, Cheque bounce notice, DRT / Arbitration, or house/land seizure (SARFAESI) notice" }
+    ],
+    "portals": {
+      "POLICE_112_TEL": "Call 112 (Police Emergency)",
+      "CYBERCRIME_TEL": "Call 1930 (Cyber Crime)",
+      "CYBERCRIME": "Report on Cybercrime Portal (cybercrime.gov.in)",
+      "SANCHAR_CHAKSHU": "Report Fraud Calls on Chakshu (sancharsaathi.gov.in)",
+      "RBI_SACHET": "Report Unlicensed App on RBI Sachet (sachet.rbi.org.in)",
+      "RBI_CMS_TEL": "Call 14448 (RBI Ombudsman)",
+      "RBI_CMS": "File Free on RBI Ombudsman (cms.rbi.org.in)",
+      "NCH_TEL": "Call 1915 (Consumer Helpline)",
+      "NCH": "File on Consumer Helpline (consumerhelpline.gov.in)",
+      "NALSA": "Free Legal Aid (NALSA / DLSA)",
+      "RBI_FLC": "Find Nearest RBI Money Help Centre (rbi.org.in)"
+    },
+    "exits": {
+      "ILLEGAL_APP_EXIT": {
+        "title": "Urgent Safety Steps: Fake or Blackmail App",
+        "body": "Do NOT wait 30 days for a bank officer and do NOT pay blackmail money. Fake unregistered apps operate outside RBI protection rules.",
+        "steps": [
+          "Turn off app permissions (Contacts, Photos, Storage) in phone settings right away and take screenshots of threats.",
+          "Report extortion on National Cyber Crime Helpline 1930 or cybercrime.gov.in.",
+          "Report threatening phone/WhatsApp numbers on government portal Sanchar Saathi Chakshu (sancharsaathi.gov.in).",
+          "Report the fake entity on RBI Sachet (sachet.rbi.org.in)."
+        ]
+      },
+      "LEGAL_SAFETY_EXIT": {
+        "title": "Urgent Police or Lawyer Help: Physical Threat or Court Paper",
+        "body": "The RBI Ombudsman cannot step into active court cases, property seizure notices, or criminal threats. Seek real police or legal help right away:",
+        "steps": [
+          "If threatened with violence or fake police intimidation, call Police (112) immediately.",
+          "If holding a court summons, Sec 138 cheque notice, or SARFAESI notice, get free lawyer help at NALSA / District Legal Services Authority (DLSA) or consult an advocate.",
+          "If feeling overwhelmed or unsafe, call Tele-MANAS (14416) or KIRAN (1800-599-0019) anytime."
+        ]
+      },
+      "SCOPED_NON_RE_EXIT": {
+        "title": "Different Rules Apply: Group Loan (MFI) / Co-op / Moneylender",
+        "body": "Co-operative societies, local moneylenders, and certain group loans (MFI) follow state laws or their own complaint bodies outside Bank/NBFC Ombudsman rules.",
+        "steps": [
+          "Check your loan paper for the company name and MFI helpline (MFIN / Sa-Dhan).",
+          "Call National Consumer Helpline (1915) or visit your nearest RBI Free Money Help Centre (FLC/CFL) for local guidance."
+        ]
+      }
+    },
+    "regulatedBody": {
+      "clockTitle": "Can recovery agents call right now? (India time)",
+      "timePrefix": "Current India time",
+      "within": "Within standard RBI calling hours (8:00 AM to 7:00 PM). Even during daytime, threats, abuse, and calling family/workplace remain strictly banned.",
+      "outside": "Outside allowed hours (7:00 PM to 8:00 AM)! Recovery calls or doorstep visits right now break RBI recovery rules unless you agreed.",
+      "boundariesTitle": "Your Rights Against Bad Recovery (And Your Responsibility)",
+      "responsibilityNote": "Important balance: Recovery rules stop agent misbehavior—they never erase a genuine loan. Keep talking responsibly to your bank in writing.",
+      "rules": [
+        { "title": "1. Advance Notice & Real ID Card", "body": "The bank must share agent details before visits; anyone coming to your home must show the bank's letter and official ID card." },
+        { "title": "2. Strict Privacy (No Family or Workplace Shaming)", "body": "Agents cannot call parents, spouse, neighbors, friends, or employers (who are not guarantors) to disclose debt or humiliate you." },
+        { "title": "3. Civil Matter (No Fake Police or Jail Threats)", "body": "Inability to repay a personal loan or credit card is a civil matter—police cannot arrest you merely for missing an installment." },
+        { "title": "4. No Cash Without Verified Bank Receipt", "body": "Never hand cash to a doorstep visitor without an instant official bank system receipt; pay only into official lender channels." }
+      ],
+      "chronologyTitle": "Step 3 · Write Down What Happened & Save Proof",
+      "chronologyHint": "Stays only on your phone screen to print—never sent anywhere.",
+      "evDate": "Date & time",
+      "evDatePlaceholder": "25 Nov, 9:15 PM",
+      "evTodayFallback": "Today",
+      "evChannel": "How they contacted you",
+      "evChannels": ["Phone Call", "WhatsApp / SMS", "Came to home / work"],
+      "evAgent": "Agent / company name & ID card shown?",
+      "evSummary": "What happened (factual note)",
+      "addLogBtn": "Add to my note",
+      "evidenceChecklistTitle": "Save these 5 pieces of proof safely",
+      "evidenceItems": [
+        { "key": "callLog", "text": "Screenshot of caller phone numbers, dates, and call times (especially after 7 PM / before 8 AM)." },
+        { "key": "audio", "text": "Call recording or call-detail log of abusive or threatening words." },
+        { "key": "messages", "text": "Screenshots of threatening WhatsApp/SMS demands or messages sent to relatives." },
+        { "key": "idCheck", "text": "Note whether the visitor showed an authorization letter and official ID card." },
+        { "key": "groCopy", "text": "Copy + date proof (email or ticket number) of your written complaint to the bank's Complaint Officer (GRO)." }
+      ],
+      "maintainTitle": "Step 4 · Check If RBI Ombudsman (CMS) Can Take Your Complaint",
+      "maintainSubtitle": "Over 1 lakh RBI complaints were rejected last year because required steps were missed. Check these points first:",
+      "qGroFiled": "Have you sent a written complaint to your bank or NBFC's Complaint Officer (GRO) first?",
+      "qDaysSince": "How many days since you wrote to the GRO?",
+      "qRejected": "Did the bank already reject it or send an unsatisfactory final reply?",
+      "qWithin90": "Is it within 90 days of the bank's reply or the 30-day wait ending (RBI 2026 limit)?",
+      "qParallel": "Is this same dispute already pending in a Court, Consumer Court, Recovery Court (DRT), or Arbitration?",
+      "statuses": {
+        "STEP_1_LENDER_GRO": {
+          "title": "Action Required First: Write to Your Bank's Complaint Officer (GRO)",
+          "body": "RBI Ombudsman rejects complaints if you skip the bank's own complaint officer. Email your Bank/NBFC Nodal Officer / GRO today with your incident notes and save the ticket number."
+        },
+        "WAIT_FOR_30_DAY_WINDOW": {
+          "title": "Wait {days} More Day(s) Before RBI Ombudsman (Or Log on NCH 1915)",
+          "body": "Under RBI rules, the bank gets 30 days to reply unless they reject earlier. Keep saving evidence now; you can also file a consumer complaint via NCH 1915 meanwhile."
+        },
+        "TIME_BAR_CAUTION_RB_IOS_2026": {
+          "title": "Time-Limit Warning (RBI 90-Day Rule)",
+          "body": "Under RB-IOS 2026 rules, complaints filed after 90 days from the bank's reply or 30-day wait risk rejection. Contact NCH (1915), Consumer Court, or free DLSA legal aid."
+        },
+        "NOT_MAINTAINABLE_SUB_JUDICE": {
+          "title": "Cannot File on RBI Site (Already in Court)",
+          "body": "The RBI Ombudsman cannot review cases already running in a court, tribunal, or arbitration. Speak with your advocate or NALSA/DLSA legal aid."
+        },
+        "READY_FOR_RBI_CMS": {
+          "title": "All Checks Met — Ready to File Free on RBI Ombudsman (CMS)",
+          "body": "You appear ready to file directly on cms.rbi.org.in (or call 14448) at zero fee. Attach your bank GRO complaint proof and incident chronology."
+        }
+      },
+      "pulsePrompt": "Did this help you choose a safer official route?",
+      "pulseBtn": "Yes — using Bank GRO / RBI CMS / 1930 / Helpline instead of panic steps",
+      "pulseSaved": "Noted for this visit only—no personal info is stored."
+    },
+    "sourceText": "RBI Recovery Agent Conduct Directions, Digital Lending Directions 2025 & RB-IOS 2026 FAQ.",
+    "caveatText": "Educational routing only—not legal advice. Final eligibility depends on your exact loan documents.",
+    "staticGuideTitle": "Summary of RBI recovery conduct rules and complaint portals in India",
+    "staticGuidePoints": [
+      "Permitted RBI contact window for banks and NBFCs is 8:00 AM to 7:00 PM IST. Threats, abuse, fake police arrest threats, and contacting non-guarantor relatives or workplaces are barred.",
+      "Unregistered blackmail apps: revoke contacts/storage permissions immediately and complain on Cybercrime 1930 (cybercrime.gov.in), Sanchar Saathi Chakshu, and RBI Sachet.",
+      "Bank/NBFC disputes: write to the lender's Grievance Redressal Officer (GRO) first, wait 30 days (unless rejected earlier), and file free on RBI Ombudsman (cms.rbi.org.in / 14448) within 90 days."
+    ]
+  },
+  "modals": {
+    "close": "Close",
+    "privacy": {
+      "title": "Privacy Policy (Zero Personal Data & In-Memory Only)",
+      "updated": "Privacy-by-Design Policy · Updated November 2026",
+      "blocks": [
+        { "heading": "1. Personal Information We Never Collect", "text": "ArthSajag works without registration, login, OTP, or profiles. We never ask for or collect your Name, Aadhaar, PAN, bank account number, UPI ID, credit report credentials, phone contacts, SMS, call logs, or GPS location." },
+        { "heading": "2. Strict Browser RAM Processing & Cookieless Aggregate Counts", "text": "All calculators, EMI clash lists, payment strain answers, hardship drafts, and recovery notes stay strictly in temporary device memory while the page is open. We set zero browser cookies, use zero permanent phone storage, and block behavioral ad tracking. When anonymous GA4 statistics are enabled in cookieless mode (analytics storage denied), only non-personal aggregate usage counts (which scenario pages, buttons, and completion steps help borrowers most, without any personal info, IP profiling, or entered rupee numbers) are measured. Refreshing, closing the tab, or tapping Clear & Exit erases your screen immediately." },
+        { "heading": "3. Built-In Browser Voice & Shared-Phone Precaution", "text": "Tapping Listen uses your own device browser's built-in speech engine locally without sending your screen inputs to ArthSajag servers. If family members or coworkers share your phone, avoid saving screenshots or PDF printouts where others may see your loan details." },
+        { "heading": "4. External Official Government & RBI Links", "text": "Clicking external links to rbi.org.in, cms.rbi.org.in, sachet.rbi.org.in, cybercrime.gov.in, sancharsaathi.gov.in, consumerhelpline.gov.in, NALSA, or credit bureaus opens third-party official websites governed by their own privacy policies." },
+        { "heading": "5. Safe Contact Without Sharing Sensitive Documents", "text": "ArthSajag is an independent non-commercial educational project. Please never send Aadhaar, PAN, bank statements, or loan contract PDFs when reporting a website text error or rule update." }
+      ]
+    },
+    "scope": {
+      "title": "Legal Disclaimer, Scope Boundaries & No-Liability Terms",
+      "updated": "Binding Educational Terms · Checked Nov 2026",
+      "blocks": [
+        { "heading": "1. Educational Awareness Only — Not Financial, Legal, Tax, or Credit Advice", "text": "All calculators (cash-in-hand/kist comparison, KFS APR estimates, budget headroom, EMI clash checks), sample letters, checklists, and rule summaries on ArthSajag are for general public awareness only. They are not individualized financial, legal, tax, credit-repair, or investment advice." },
+        { "heading": "2. Limitation of Liability (No Responsibility for Financial Loss or Debt Outcomes)", "text": "By using ArthSajag, you accept that these tools are used strictly at your own discretion and risk. ArthSajag and its maintainer(s) bear zero responsibility or financial/legal liability for any borrowing choice, missed EMI, penalty charge, loan rejection, CIBIL/credit score impact, settlement decision, legal notice outcome, or any direct, indirect, or consequential financial loss arising from use of this website." },
+        { "heading": "3. Bank Documents & Official Circulars Always Govern", "text": "Calculator outputs are mathematical illustrations based only on the numbers you type. Your lender's signed 1-page Key Facts Statement (KFS), sanction letter, account statement, and current live circulars on rbi.org.in always prevail over educational estimates." },
+        { "heading": "4. Independent Non-Lender Status & Balanced Repayment Duty", "text": "ArthSajag is NOT a bank, NBFC, loan aggregator, DSA agent, debt-settlement broker, credit-repair agency, or law firm. We take zero commissions and never guarantee loan relief. RBI recovery protections govern collector conduct—they do not cancel a valid contractual debt, and tenure extensions/restructuring remain at the lender's discretion." },
+        { "heading": "5. Regulatory Currency & Corrections (1 Jan 2027 Notice)", "text": "Regulatory references reflect RBI directions checked as of November 2026 (including RBI Responsible Business Conduct amendments taking effect 1 Jan 2027). Always verify current rules on rbi.org.in or consult a qualified advocate or NALSA/DLSA for legal notices." }
+      ]
+    },
+    "dosDonts": {
+      "title": "Borrower DOs and DON'Ts",
+      "updated": "Across Your Borrowing Lifecycle",
+      "dosLabel": "DO",
+      "dontsLabel": "DON'T",
+      "stages": [
+        {
+          "stage": "Before Borrowing",
+          "dos": ["Ask for the 1-page Key Facts Statement (KFS) showing true yearly cost (APR).", "Check RBI registration before installing any loan app."],
+          "donts": ["Never trust low-looking 'flat interest' posters without checking reducing APR.", "Never grant phone contacts or photo gallery permissions to a loan app."]
+        },
+        {
+          "stage": "During Active Repayment & Strain",
+          "dos": ["Align EMI dates 3–5 days after salary or income arrives.", "Write to your bank's Complaint Officer (GRO) early before an EMI bounces."],
+          "donts": ["Never borrow from instant apps to pay old EMIs.", "Avoid agents saying 'stop paying for 3–6 months for settlement' without knowing the 7-year CIBIL 'Settled' tag."]
+        },
+        {
+          "stage": "Recovery & Complaints",
+          "dos": ["Verify visiting agent's bank authorization letter & official ID card.", "Log dates, numbers, screenshots, and write to Bank GRO first (30-day rule before RBI CMS)."],
+          "donts": ["Never hand cash at your door without an official bank system receipt.", "Never pay blackmail money to unregistered apps—report to 1930, Chakshu, and Sachet."]
+        }
+      ]
+    },
+    "faq": {
+      "title": "Frequently Asked Questions",
+      "updated": "Source-Backed Borrower Guidance · Nov 2026",
+      "items": [
+        { "q": "Can police arrest me for missing a personal loan or credit card EMI?", "a": "No. Inability to pay an unsecured personal loan or credit card bill is a civil money matter, not a police arrest crime (unless deliberate fraud occurs or cheque bounce/NACH legal notices arise—for court notices, contact NALSA/DLSA)." },
+        { "q": "Why does my complaint get rejected by the RBI Ombudsman?", "a": "Over 1,09,946 complaints in FY24–25 were rejected before review mainly because users skipped writing to the bank/NBFC GRO first, did not wait 30 days, missed the 90-day filing limit (RB-IOS 2026), or had a parallel court case." },
+        { "q": "What is the difference between RBI CMS and RBI Sachet?", "a": "Use RBI Ombudsman CMS (cms.rbi.org.in / 14448) for licensed Banks & NBFCs after the 30-day GRO step. Use RBI Sachet (sachet.rbi.org.in) plus Cybercrime 1930 for unlicensed/fake loan apps." },
+        { "q": "Does checking my own CIBIL report reduce my score?", "a": "No. Checking your own credit report is a safe self-check (soft inquiry) and never lowers your score. RBI entitles you to 1 Free Full Credit Report every calendar year from all 4 credit bureaus." }
+      ]
+    }
+  },
+  "footer": {
+    "navAria": "Privacy, Legal Disclaimers & Guides",
+    "brandLine": "अर्थसजग · ArthSajag — Independent Borrower Awareness",
+    "balanceNote": "Educational awareness tools only—not financial/legal advice or debt relief, with zero liability for loan decisions. Borrower rules govern conduct and never cancel valid debt.",
+    "verifiedStamp": "RBI rules checked Nov 2026 · Ahead of 1 Jan 2027 RBI RBC updates",
+    "links": {
+      "privacy": "Privacy Policy",
+      "scope": "Legal Disclaimer & Liability",
+      "dosDonts": "DOs & DON'Ts",
+      "faq": "FAQ",
+      "reportCorrection": "Rules Currency & Contact"
+    }
+  }
+}

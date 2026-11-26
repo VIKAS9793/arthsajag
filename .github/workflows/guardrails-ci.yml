@@ -1,0 +1,86 @@
+name: ArthSajag Guardrails & Build CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  guardrails-and-tests:
+    name: Anomaly, Anti-Pattern, SEO & Unit Verification
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: web-src/package-lock.json
+
+      - name: Reject banned internal files, caches & legacy artifacts
+        run: |
+          set -euo pipefail
+          tracked=$(git ls-files | grep -vE '(^|/)\.env\.example$' || true)
+          banned_paths='(^|/)(AGENTS\.md|CLAUDE\.md|GEMINI\.md|CURSOR\.md)$|^docs/engineering/|(^|/)\.(agent|agents|gemini|claude|codex|cursor|windsurf|roo)(/|$)|(^|/)node_modules/|(^|/)dist/|(^|/)\.env(\.|$)|scenario-0[1-4]|urban-planning-loan|semiurban-paying-loan|rural-repayment-pressure|couple-sharing-smartphone'
+          if echo "$tracked" | grep -E -n "$banned_paths"; then
+            echo "ERROR: Banned internal workflow, cache, secret, or legacy file tracked in git!"
+            exit 1
+          fi
+
+      - name: Ban em dashes (U+2014) across all tracked Markdown and LICENSE files
+        run: |
+          set -euo pipefail
+          node -e '
+            const { execSync } = require("node:child_process");
+            const { readFileSync } = require("node:fs");
+            const files = execSync("git ls-files", { encoding: "utf8" })
+              .trim()
+              .split(/\r?\n/)
+              .filter((f) => f && (f.endsWith(".md") || f === "LICENSE"));
+            let failed = false;
+            for (const file of files) {
+              const lines = readFileSync(file, "utf8").split(/\r?\n/);
+              lines.forEach((line, idx) => {
+                if (line.includes("\u2014")) {
+                  console.error(`ERROR: Banned em dash (U+2014) in ${file}:${idx + 1}: ${line}`);
+                  failed = true;
+                }
+              });
+            }
+            if (failed) process.exit(1);
+            console.log(`Verified ${files.length} Markdown/LICENSE files contain zero em dashes.`);
+          '
+
+      - name: Scan source & content for anti-patterns, PII sinks & leaked tokens
+        run: |
+          set -euo pipefail
+          if grep -rnE 'localStorage|sessionStorage|indexedDB|document\.cookie|dangerouslySetInnerHTML|sendBeacon|\*\s*1\.85|#2a1512|handleStoryWheel|brand-reveal|http://|AIza[0-9A-Za-z_-]{20,}|ghp_[0-9A-Za-z]{20,}|AKIA[0-9A-Z]{16}' web-src/src web-src/content web-src/public; then
+            echo "ERROR: Prohibited PII sink, insecure link, token, or banned v1 pattern found!"
+            exit 1
+          fi
+
+      - name: Enforce cookieless Zero-PII GA4 privacy configuration
+        run: |
+          set -euo pipefail
+          grep -q 'analytics_storage: "denied"' web-src/src/utils/analytics.js
+          grep -q 'allow_google_signals' web-src/src/utils/analytics.js
+
+      - name: Install web dependencies cleanly
+        working-directory: web-src
+        run: npm ci
+
+      - name: Build production + 27 pre-rendered SEO/GEO pages
+        working-directory: web-src
+        run: npm run build
+
+      - name: Run unit, guardrail, Sites worker & SEO prerender tests
+        working-directory: web-src
+        run: npm test
