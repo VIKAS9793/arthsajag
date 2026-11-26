@@ -45,4 +45,4 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://arthsajag.in/sitemap.xml
+Sitemap: https://arthsajag.netlify.app/sitemap.xml

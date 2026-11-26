@@ -22,8 +22,12 @@ test("isValidMeasurementId strictly validates GA4 measurement IDs", () => {
 
 test("buildCleanPageLocation strips query parameters and URL fragments to protect privacy", () => {
   assert.equal(
-    buildCleanPageLocation("https://arthsajag.in", "/hi/before-borrowing/?name=Ramesh&mobile=9876543210#secret"),
-    "https://arthsajag.in/hi/before-borrowing/",
+    buildCleanPageLocation("https://arthsajag.netlify.app", "/hi/before-borrowing/?name=Ramesh&mobile=9876543210#secret"),
+    "https://arthsajag.netlify.app/hi/before-borrowing/",
+  );
+  assert.deepEqual(
+    classifyReferrerSource("https://arthsajag.netlify.app/manage-emi/"),
+    { referrerDomain: "arthsajag.netlify.app", entrySource: "internal" },
   );
 });
 

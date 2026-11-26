@@ -242,7 +242,7 @@ let notFoundHtml = shellHtml
     /<meta name="robots" content="[^"]*" \/>/,
     '<meta name="robots" content="noindex, follow" />',
   )
-  .replace(/<link rel="canonical" href="[^"]*" \/>/, '<link rel="canonical" href="https://arthsajag.in/" />')
+  .replace(/<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${SITE_ORIGIN}/" />`)
   .replace(/<script type="module"[\s\S]*?<\/script>\s*/g, "")
   .replace(
     /<div id="root"><\/div>/,

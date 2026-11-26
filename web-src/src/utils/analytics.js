@@ -108,8 +108,8 @@ export function isValidMeasurementId(measurementId) {
  * Strips any query parameters or URL fragments so accidental PII in query strings
  * never reaches GA4.
  */
-export function buildCleanPageLocation(origin = "https://arthsajag.in", pathname = "/") {
-  const safeOrigin = String(origin || "https://arthsajag.in").replace(/\/+$/, "");
+export function buildCleanPageLocation(origin = "https://arthsajag.netlify.app", pathname = "/") {
+  const safeOrigin = String(origin || "https://arthsajag.netlify.app").replace(/\/+$/, "");
   const cleanPath = String(pathname || "/").split("?")[0].split("#")[0];
   return `${safeOrigin}${cleanPath.startsWith("/") ? cleanPath : `/${cleanPath}`}`;
 }
@@ -128,7 +128,7 @@ export function classifyReferrerSource(referrerUrl = "") {
       return { referrerDomain: "direct", entrySource: "direct_or_unknown" };
     }
     const host = parsed.hostname.toLowerCase().replace(/^www\./, "");
-    if (!host || host === "arthsajag.in") {
+    if (!host || host === "arthsajag.netlify.app" || host === "arthsajag.in") {
       return { referrerDomain: host || "internal", entrySource: "internal" };
     }
     if (AI_REFERER_HOSTS.some((domain) => host === domain || host.endsWith(`.${domain}`))) {

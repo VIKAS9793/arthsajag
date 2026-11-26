@@ -22,6 +22,10 @@ test("prerender emits all 27 multilingual clean routes with SSR HTML, unique can
     const html = readFileSync(filePath, "utf8");
 
     assert.ok(html.includes(`<html lang="${entry.lang}">`), `Wrong <html lang> in ${entry.path}`);
+    assert.ok(
+      html.includes('<meta name="google-site-verification" content="jz6TvIapWs3LK9imvigZfsgs5gm7haQflaumQC70o5M" />'),
+      `Missing Google Search Console verification tag in ${entry.path}`,
+    );
     assert.ok(html.includes(`<link rel="canonical" href="${entry.canonicalUrl}" />`), `Missing canonical in ${entry.path}`);
     assert.ok(/<h1[\s>]/.test(html), `Missing pre-rendered <h1> in ${entry.path}`);
     assert.ok(!html.includes('<div id="root"></div>'), `Empty SSR root found in ${entry.path}`);
@@ -67,10 +71,13 @@ test("sitemap.xml, robots.txt, llms.txt, llms-full.txt, and 404.html are built c
   for (const bot of ["OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "Claude-SearchBot", "Googlebot"]) {
     assert.ok(robots.includes(bot), `Missing crawler policy for ${bot} in robots.txt`);
   }
+  const gscHtml = readFileSync(path.join(clientDir, "google6bb8fb3bebd82d22.html"), "utf8").trim();
+  assert.equal(gscHtml, "google-site-verification: google6bb8fb3bebd82d22.html");
 
   const llms = readFileSync(path.join(clientDir, "llms.txt"), "utf8");
   const llmsFull = readFileSync(path.join(clientDir, "llms-full.txt"), "utf8");
-  assert.ok(llms.includes("https://arthsajag.in/recovery-rights/"));
+  assert.ok(llms.includes("https://arthsajag.netlify.app/recovery-rights/"));
+  assert.ok(robots.includes("Sitemap: https://arthsajag.netlify.app/sitemap.xml"));
   assert.ok(!llms.includes("undefined"), "llms.txt must never contain undefined labels or URLs");
   assert.ok(llms.includes("RBI Integrated Ombudsman (CMS)"), "llms.txt must include portal labels");
   assert.ok(llmsFull.includes("1 Jan 2027"));

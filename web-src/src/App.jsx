@@ -11,6 +11,7 @@ import {
   JOURNEY_TO_ROUTE,
   resolveRouteFromLocation,
   ROUTES,
+  SITE_ORIGIN,
 } from "./data/routes.js";
 import { getCopy } from "./data/translations.js";
 import {
@@ -114,7 +115,7 @@ export function App({ initialRoute = null }) {
     trackGa4Event("page_view", {
       page_path: cleanPath,
       page_title: seoRoute?.title || copy.meta.brandName,
-      page_location: buildCleanPageLocation("https://arthsajag.in", cleanPath),
+      page_location: buildCleanPageLocation(SITE_ORIGIN, cleanPath),
       language: lang,
       route_key: routeKey,
       journey_id: activeJourney || "none",

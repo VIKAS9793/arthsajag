@@ -4,7 +4,7 @@
  * legacy #fragment resolution, and Cloudflare/Netlify trailing-slash hygiene.
  */
 
-export const SITE_ORIGIN = "https://arthsajag.in";
+export const SITE_ORIGIN = "https://arthsajag.netlify.app";
 export const SUPPORTED_LANGS = Object.freeze(["en", "hi", "mr"]);
 
 export const ROUTES = Object.freeze({

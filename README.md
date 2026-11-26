@@ -9,6 +9,7 @@
 
 <p align="center">
   <strong>Understand · Plan · Manage · Protect</strong><br/>
+  <strong>Live App:</strong> <a href="https://arthsajag.netlify.app/">https://arthsajag.netlify.app/</a><br/>
   Private Repository · Maintained by <a href="https://github.com/VIKAS9793">@VIKAS9793</a> · <a href="LICENSE">All Rights Reserved</a>
 </p>
 
@@ -103,6 +104,7 @@ arthsajag/
 ## 7. Ownership, Private License & Contact
 
 - **Owner & Maintainer:** **Vikas Sahani** ([@VIKAS9793](https://github.com/VIKAS9793))
+- **Live Website:** [https://arthsajag.netlify.app/](https://arthsajag.netlify.app/)
 - **Contact Email:** [VIKASSAHANI17@GMAIL.COM](mailto:VIKASSAHANI17@GMAIL.COM)
 - **Repository:** [https://github.com/VIKAS9793/arthsajag](https://github.com/VIKAS9793/arthsajag)
 - **License:** Private Proprietary (All Rights Reserved). See [`LICENSE`](LICENSE). Unauthorized copying, redistribution, modification, or public deployment is prohibited without prior written consent.
