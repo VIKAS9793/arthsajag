@@ -70,7 +70,7 @@ Completed locally on 2026-12-04 against the remediation build:
 - Exercised all 16 lender-category and urgency combinations. Every visible route matched the expected regulated, non-regulated, unregistered-app, or legal-safety outcome.
 - Checked 27 route and viewport combinations across English, Hindi, and Marathi at 1280px, 390px, and 320px. No horizontal overflow, missing main landmark, or console error was observed.
 - Confirmed the localized skip link is `#main-content`; keyboard focus reaches it first; hash navigation leaves the main target below the sticky header.
-- Exercised core paths in all four journeys: three Before Borrowing choices, EMI example and manual add, Payment Pressure yes/no answers, and the Recovery 4x4 matrix.
+- Exercised core paths in all four journeys: three Before Borrowing choices, every Before Borrowing step transition plus the final return action in all three locales, EMI example and manual add, Payment Pressure yes/no answers, cross-journey bridges, and the Recovery 4x4 matrix in all three locales.
 - Confirmed supported voice exposes Listen, unsupported Hindi voice exposes localized fallback text with no dead button, and delayed voices expose Listen only after `voiceschanged`.
 
 The public deployment remains unverified until it is rebuilt and redeployed.
