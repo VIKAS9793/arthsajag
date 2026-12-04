@@ -66,12 +66,6 @@ export const OFFICIAL_PORTALS = Object.freeze({
     altHelpline: "1800-891-4416",
     scope: "24/7 free Govt of India mental health support",
   }),
-  KIRAN: Object.freeze({
-    id: "kiran",
-    label: "KIRAN Mental Health Helpline",
-    helpline: "1800-599-0019",
-    scope: "24/7 toll-free mental health distress helpline (13 languages)",
-  }),
   POLICE_EMERGENCY: Object.freeze({
     id: "police_112",
     label: "Emergency Police Helpline",

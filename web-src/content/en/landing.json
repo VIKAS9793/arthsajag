@@ -110,6 +110,7 @@
     ]
   },
   "common": {
+    "skipToContent": "Skip to main content",
     "backToSituations": "Pick another problem",
     "backHome": "Back to Home",
     "openFullPage": "Open standalone page",
@@ -145,13 +146,6 @@
         "number": "14416",
         "tel": "14416",
         "desc": "Free, private 24-hour phone support across India if worry or fear feels too heavy. Alt: 1800-891-4416."
-      },
-      {
-        "badge": "24x7 Counseling (13 Languages)",
-        "title": "KIRAN Mental Health Helpline",
-        "number": "1800-599-0019",
-        "tel": "18005990019",
-        "desc": "Free toll-free support to talk calmly in 13 Indian languages."
       },
       {
         "badge": "Fake Loan Apps & Blackmail",
@@ -196,12 +190,12 @@
     "steps": ["Check Who Gives Loan", "Cash vs Total Paid", "Home Budget Fit", "4 Checks Before Signing"],
     "lenderStepTitle": "1. Who is offering this loan?",
     "lenderTypes": [
-      { "id": "bank_nbfc", "label": "Bank or RBI-licensed Loan Company (NBFC)", "note": "Must give a 1-page summary sheet (Key Facts Statement / KFS) showing full yearly cost (APR) before you sign." },
+      { "id": "bank_nbfc", "label": "Bank or RBI-licensed Loan Company (NBFC)", "note": "Where RBI KFS rules apply to this lender and product, ask for the 1-page Key Facts Statement (KFS) showing the applicable yearly cost (APR) before you sign." },
       { "id": "app", "label": "Mobile loan app", "note": "Check which RBI-licensed bank or NBFC backs the app, and confirm money flows directly from their bank account." },
-      { "id": "unknown", "label": "WhatsApp / SMS link or app asking for contacts & photos", "note": "Danger: Real bank apps cannot touch your phone contacts or photo gallery. Check on RBI Sachet before sharing Aadhaar, PAN, or selfie." }
+      { "id": "unknown", "label": "WhatsApp / SMS link or app asking for contacts & photos", "note": "Pause: digital lending apps should not access contacts, call logs, files, or media for lending service. One-time camera, microphone, or location access may be requested for onboarding or KYC with your explicit consent. Check the regulated lender before sharing documents." }
     ],
     "unknownWarningTitle": "Pause before sharing Aadhaar or PAN",
-    "unknownWarningBody": "Never install app files sent on WhatsApp or SMS, and never allow access to contacts or photos. Check the company on RBI or report fake apps on RBI Sachet.",
+    "unknownWarningBody": "Never install app files sent on WhatsApp or SMS. Do not grant contacts, call-log, file, or media access for lending service. Check the regulated lender on RBI's official site or report a suspected fake app on RBI Sachet.",
     "portals": {
       "rbiCheck": "Check RBI-licensed banks & NBFCs (rbi.org.in)",
       "sachetReport": "Report suspicious / fake app (sachet.rbi.org.in)"
@@ -259,9 +253,9 @@
     "kfsChecklistTitle": "Check these 4 things on the bank's 1-page sheet (KFS) before signing",
     "kfsItems": [
       "Did I receive the 1-page Key Facts Statement (KFS) in writing before money is sent?",
-      "Does the yearly cost (APR) on the sheet include file charges, 18% GST, and any insurance add-ons?",
+      "Does the yearly cost (APR) on the sheet include applicable fees, taxes such as GST, and any insurance add-ons?",
       "How many days is the Cooling-Off window if I want to cancel and return original cash + interest for days used?",
-      "Are early-closing fines (foreclosure) zero? (RBI bans early-closing fines on individual loans with changing rates.)"
+      "If I close early, what prepayment or foreclosure charge applies? RBI limits such charges only in specified floating-rate individual-loan cases, so check the current rule and my KFS."
     ],
     "pulsePrompt": "After seeing these numbers, what are you planning to do?",
     "pulsePause": "Pause / check another offer or ask for lower fees",
@@ -272,8 +266,8 @@
     "staticGuideTitle": "Key things to check before taking any bank, NBFC, or app loan",
     "staticGuidePoints": [
       "Compare net cash landing in your hand against the total rupees you pay back across every weekly, fortnightly, or monthly kist.",
-      "Flat-rate quotes appear cheap on posters (for example 15% flat) but cost roughly double in real reducing terms plus upfront fee + 18% GST cuts.",
-      "Every RBI-regulated Bank, NBFC, and app must hand over a 1-page Key Facts Statement (KFS) with true all-in APR and Cooling-Off window before signing."
+      "Flat-rate quotes can look cheaper because interest is calculated on the starting amount. Compare total repayment, net cash received, and the APR shown in the applicable KFS; the difference is not a fixed multiple.",
+      "Where RBI KFS rules apply, the regulated lender should provide the applicable Key Facts Statement (KFS), including the APR and cooling-off information, before signing."
     ]
   },
   "journey2": {
@@ -293,9 +287,9 @@
     "countSuffix": "running loans / cards",
     "clashTitle": "Two payments fall very close together",
     "clashDesc": "{first} (date {d1}) and {second} (date {d2}) fall within {gap} days (₹{sum} total). Even a small delay in income can bounce both and charge double late fees.",
-    "clashTip": "Ask your bank or loan company to shift one payment date 4–5 days after income arrives (most banks let you shift a payment date once during a loan).",
+    "clashTip": "Ask your bank or loan company whether due-date alignment or a hardship option is available. Approval and timing depend on the lender and your contract.",
     "cardTrapTitle": "Credit card minimum-due warning",
-    "cardTrapBody": "Paying only 'Minimum Amount Due' stops a late fee on paper, but very heavy interest (often 36%–48% a year) piles up on the full bill and you lose interest-free days.",
+    "cardTrapBody": "Paying only the 'Minimum Amount Due' may avoid a late fee under the card terms, but interest can continue and interest-free days may be lost. Rates and charges vary by issuer, so check your card's APR and agreement.",
     "addTitle": "Add a running personal loan or credit card",
     "namePlaceholder": "Loan or card label (no account number needed)",
     "typeLoan": "Personal / App Loan",
@@ -313,7 +307,7 @@
     "freeReportPrefix": "Free yearly report:",
     "cicRules": [
       "Checking your own credit report is a safe self-check and never lowers your score. RBI entitles you to 1 Free Full Credit Report (FFCR) every year from each of the 4 bureaus.",
-      "'Closed' vs 'Settled': Paying in full marks your loan 'Closed'. Paying less via settlement marks it 'Settled' for up to 7 years and blocks most future loans.",
+      "'Closed' vs 'Settled': Paying in full is generally reported as 'Closed'. A lender-approved settlement may be reported as 'Settled' for a period under credit-reporting practice and can reduce future approval chances, but it does not automatically block every future loan.",
       "Wrong mark on your CIBIL or credit report? Complain to both the bank and the credit report company first; if not fixed in 30 days, file free on RBI Ombudsman (CMS)."
     ],
     "bridgePrompt": "Paying on time, yet money feels tight?",
@@ -323,7 +317,7 @@
     "staticGuideTitle": "Credit report (CIBIL) and EMI date rules every Indian borrower should know",
     "staticGuidePoints": [
       "You can safely check your own credit score anytime without lowering it, and get 1 Free Full Credit Report (FFCR) per calendar year from TransUnion CIBIL, Experian, Equifax, and CRIF High Mark.",
-      "Always aim for 'Closed' status by paying full contractual dues rather than 'Settled', which negatively affects borrowing eligibility for up to 7 years."
+      "Ask the lender and credit bureau how a settlement will be reported. 'Settled' can affect future credit decisions, while approval, timing, and reporting depend on the lender, bureau, and applicable rules."
     ]
   },
   "journey3": {
@@ -359,8 +353,8 @@
     },
     "missedNoteTitle": "What happens if an installment is late (and traps to avoid)",
     "missedPoints": [
-      "What can happen: bounce charge plus a clear fixed late fee (RBI bans hidden interest-on-interest fine) and late mark on your credit report.",
-      "What NOT to do: never borrow from an unverified instant app to pay an EMI, and be careful of paid settlement agents telling you to stop paying for 3–6 months without explaining the 7-year 'Settled' tag.",
+      "What can happen: a bounce charge, a clearly disclosed late or penal charge under the applicable terms, and a late mark on your credit report. Penal charges should not be added as interest; check your agreement and current rules.",
+      "What NOT to do: never borrow from an unverified instant app to pay an EMI, and be careful of paid settlement agents telling you to stop paying for 3–6 months without explaining how a 'Settled' status may affect your credit report.",
       "What you CAN ask: write to ask for more time (smaller EMIs), a short break, or moving the payment date after salary/income day. Note: changing terms is decided by the bank—it is not guaranteed."
     ],
     "draftTitle": "Ready Letter to Your Bank (Copy & Edit)",
@@ -378,7 +372,7 @@
   "journey4": {
     "eyebrow": "Part 4 · Recovery Rules & Where to Complain",
     "title": "See which rules protect you, save proof & pick the right complaint site",
-    "subtitle": "Over 1 lakh RBI complaints were rejected last year because people skipped steps or picked the wrong portal. Answer 2 quick questions first.",
+    "subtitle": "RBI's FY 2024-25 annual report classified 109,946 complaints as non-maintainable before review. Answer 2 quick questions first.",
     "triageTitle": "Step 1 · Quick Check (Who gave the loan & what is happening?)",
     "lenderLabel": "Who gave this loan?",
     "lenderOptions": [
@@ -400,8 +394,8 @@
       "CYBERCRIME": "Report on Cybercrime Portal (cybercrime.gov.in)",
       "SANCHAR_CHAKSHU": "Report Fraud Calls on Chakshu (sancharsaathi.gov.in)",
       "RBI_SACHET": "Report Unlicensed App on RBI Sachet (sachet.rbi.org.in)",
-      "RBI_CMS_TEL": "Call 14448 (RBI Ombudsman)",
-      "RBI_CMS": "File Free on RBI Ombudsman (cms.rbi.org.in)",
+      "RBI_CMS_TEL": "Call 14448 for RBI help (not direct filing)",
+      "RBI_CMS": "File free on RBI CMS (cms.rbi.org.in)",
       "NCH_TEL": "Call 1915 (Consumer Helpline)",
       "NCH": "File on Consumer Helpline (consumerhelpline.gov.in)",
       "NALSA": "Free Legal Aid (NALSA / DLSA)",
@@ -418,13 +412,33 @@
           "Report the fake entity on RBI Sachet (sachet.rbi.org.in)."
         ]
       },
+      "REGULATED_HARASSMENT_EXIT": {
+        "title": "Urgent Safety Steps: Harassment Linked to a Bank or Licensed Loan Company",
+        "body": "Do not call a regulated lender a fake app. Save the threats and use the lender's written grievance route; if messages or demands involve online extortion, use the official cybercrime route as well.",
+        "steps": [
+          "Save screenshots, call details, and the lender or app name. Do not pay a blackmailer or share more contacts, photos, or documents.",
+          "Write to the regulated lender's Grievance Redressal Officer (GRO) and keep the ticket or email proof. The RBI CMS route is for eligible complaints after the required lender step.",
+          "For online extortion or threatening messages, report through National Cyber Crime Helpline 1930 or cybercrime.gov.in.",
+          "Call Tele-MANAS at 14416 or 1800-891-4416 if fear or distress feels overwhelming."
+        ]
+      },
+      "NON_RE_HARASSMENT_EXIT": {
+        "title": "Urgent Safety Steps: Harassment Linked to a Group Loan or Informal Lender",
+        "body": "These lenders may follow state, cooperative, or contract-specific routes rather than the RBI Ombudsman route. Save proof and choose the correct complaint or legal-aid channel.",
+        "steps": [
+          "Save messages, call details, and visit information. Do not pay a blackmailer or share more contacts, photos, or documents.",
+          "For online extortion or threatening messages, report through National Cyber Crime Helpline 1930 or cybercrime.gov.in.",
+          "Ask the lender or group institution for its written complaint route; use National Consumer Helpline 1915 or NALSA/DLSA for guidance where appropriate.",
+          "Call Tele-MANAS at 14416 or 1800-891-4416 if fear or distress feels overwhelming."
+        ]
+      },
       "LEGAL_SAFETY_EXIT": {
         "title": "Urgent Police or Lawyer Help: Physical Threat or Court Paper",
         "body": "The RBI Ombudsman cannot step into active court cases, property seizure notices, or criminal threats. Seek real police or legal help right away:",
         "steps": [
           "If threatened with violence or fake police intimidation, call Police (112) immediately.",
           "If holding a court summons, Sec 138 cheque notice, or SARFAESI notice, get free lawyer help at NALSA / District Legal Services Authority (DLSA) or consult an advocate.",
-          "If feeling overwhelmed or unsafe, call Tele-MANAS (14416) or KIRAN (1800-599-0019) anytime."
+          "If feeling overwhelmed or unsafe, call Tele-MANAS at 14416 or 1800-891-4416 anytime."
         ]
       },
       "SCOPED_NON_RE_EXIT": {
@@ -468,7 +482,7 @@
         { "key": "groCopy", "text": "Copy + date proof (email or ticket number) of your written complaint to the bank's Complaint Officer (GRO)." }
       ],
       "maintainTitle": "Step 4 · Check If RBI Ombudsman (CMS) Can Take Your Complaint",
-      "maintainSubtitle": "Over 1 lakh RBI complaints were rejected last year because required steps were missed. Check these points first:",
+      "maintainSubtitle": "RBI's FY 2024-25 annual report classified 109,946 complaints as non-maintainable before review. Check the required steps first:",
       "qGroFiled": "Have you sent a written complaint to your bank or NBFC's Complaint Officer (GRO) first?",
       "qDaysSince": "How many days since you wrote to the GRO?",
       "qRejected": "Did the bank already reject it or send an unsatisfactory final reply?",
@@ -493,7 +507,7 @@
         },
         "READY_FOR_RBI_CMS": {
           "title": "All Checks Met — Ready to File Free on RBI Ombudsman (CMS)",
-          "body": "You appear ready to file directly on cms.rbi.org.in (or call 14448) at zero fee. Attach your bank GRO complaint proof and incident chronology."
+          "body": "You appear ready to file directly on cms.rbi.org.in at zero fee. Call 14448 for help or status, but do not treat the contact centre as the filing channel. Attach your bank GRO complaint proof and incident chronology."
         }
       },
       "pulsePrompt": "Did this help you choose a safer official route?",
@@ -504,9 +518,9 @@
     "caveatText": "Educational routing only—not legal advice. Final eligibility depends on your exact loan documents.",
     "staticGuideTitle": "Summary of RBI recovery conduct rules and complaint portals in India",
     "staticGuidePoints": [
-      "Permitted RBI contact window for banks and NBFCs is 8:00 AM to 7:00 PM IST. Threats, abuse, fake police arrest threats, and contacting non-guarantor relatives or workplaces are barred.",
+      "For entities and products covered by applicable RBI recovery-contact rules, the permitted contact window is 8:00 AM to 7:00 PM IST. Threats, abuse, fake police arrest threats, and contacting non-guarantor relatives or workplaces are barred.",
       "Unregistered blackmail apps: revoke contacts/storage permissions immediately and complain on Cybercrime 1930 (cybercrime.gov.in), Sanchar Saathi Chakshu, and RBI Sachet.",
-      "Bank/NBFC disputes: write to the lender's Grievance Redressal Officer (GRO) first, wait 30 days (unless rejected earlier), and file free on RBI Ombudsman (cms.rbi.org.in / 14448) within 90 days."
+      "Bank/NBFC disputes: write to the lender's Grievance Redressal Officer (GRO) first, wait 30 days (unless rejected earlier), and file free on RBI CMS (cms.rbi.org.in) within 90 days. Call 14448 for guidance or status, not to file directly."
     ]
   },
   "modals": {
@@ -562,7 +576,7 @@
       "items": [
         { "q": "Can police arrest me for missing a personal loan or credit card EMI?", "a": "No. Inability to pay an unsecured personal loan or credit card bill is a civil money matter, not a police arrest crime (unless deliberate fraud occurs or cheque bounce/NACH legal notices arise—for court notices, contact NALSA/DLSA)." },
         { "q": "Why does my complaint get rejected by the RBI Ombudsman?", "a": "Over 1,09,946 complaints in FY24–25 were rejected before review mainly because users skipped writing to the bank/NBFC GRO first, did not wait 30 days, missed the 90-day filing limit (RB-IOS 2026), or had a parallel court case." },
-        { "q": "What is the difference between RBI CMS and RBI Sachet?", "a": "Use RBI Ombudsman CMS (cms.rbi.org.in / 14448) for licensed Banks & NBFCs after the 30-day GRO step. Use RBI Sachet (sachet.rbi.org.in) plus Cybercrime 1930 for unlicensed/fake loan apps." },
+        { "q": "What is the difference between RBI CMS and RBI Sachet?", "a": "Use RBI Ombudsman CMS (cms.rbi.org.in) for licensed Banks & NBFCs after the 30-day GRO step. Call 14448 for guidance or status, not to file directly. Use RBI Sachet (sachet.rbi.org.in) plus Cybercrime 1930 for unlicensed/fake loan apps." },
         { "q": "Does checking my own CIBIL report reduce my score?", "a": "No. Checking your own credit report is a safe self-check (soft inquiry) and never lowers your score. RBI entitles you to 1 Free Full Credit Report every calendar year from all 4 credit bureaus." }
       ]
     }

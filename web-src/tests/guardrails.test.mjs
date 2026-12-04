@@ -150,6 +150,46 @@ test("vernacular safety guardrails, non-guarantor caveats, clean logo filename, 
   }
 });
 
+test("accessibility and RBI contact-centre copy remains explicit across all languages", () => {
+  const packs = [
+    JSON.parse(readFileSync(path.join(rootDir, "content", "en", "landing.json"), "utf8")),
+    JSON.parse(readFileSync(path.join(rootDir, "content", "hi", "landing.json"), "utf8")),
+    JSON.parse(readFileSync(path.join(rootDir, "content", "mr", "landing.json"), "utf8")),
+  ];
+  const appSrc = readFileSync(path.join(rootDir, "src", "App.jsx"), "utf8");
+
+  assert.ok(appSrc.includes("copy.common.skipToContent"), "Skip link must use localized accessible copy");
+  assert.deepEqual(
+    packs.map((pack) => pack.common.skipToContent),
+    ["Skip to main content", "मुख्य सामग्री पर जाएं", "मुख्य मजकुराकडे जा"],
+  );
+
+  for (const pack of packs) {
+    const recovery = pack.journey4;
+    assert.equal(recovery.exits.REGULATED_HARASSMENT_EXIT !== undefined, true);
+    assert.equal(recovery.exits.NON_RE_HARASSMENT_EXIT !== undefined, true);
+    assert.ok(recovery.portals.RBI_CMS_TEL.includes("14448"));
+    assert.ok(!JSON.stringify(pack).includes("1800-599-0019"));
+    assert.ok(!JSON.stringify(pack).includes("KIRAN"));
+    assert.ok(!recovery.staticGuidePoints.some((point) => point.includes("cms.rbi.org.in / 14448")));
+    assert.ok(
+      recovery.regulatedBody.statuses.READY_FOR_RBI_CMS.body.includes("14448") ||
+        recovery.regulatedBody.statuses.READY_FOR_RBI_CMS.body.includes("१४४४८"),
+      `Ready-state copy must preserve the 14448 help route in ${pack.meta.lang}`,
+    );
+  }
+
+  const rulesPackSrc = readFileSync(path.join(rootDir, "src", "data", "rulesPack.js"), "utf8");
+  const analyticsSrc = readFileSync(path.join(rootDir, "src", "utils", "analytics.js"), "utf8");
+  const stylesSrc = readFileSync(path.join(rootDir, "src", "styles.css"), "utf8");
+  const listenSrc = readFileSync(path.join(rootDir, "src", "components", "ListenButton.jsx"), "utf8");
+  assert.ok(!rulesPackSrc.includes("1800-599-0019"));
+  assert.ok(!analyticsSrc.includes("18005990019"));
+  assert.ok(stylesSrc.includes("min-width: 0"));
+  assert.ok(stylesSrc.includes("scroll-margin-top: 92px"));
+  assert.ok(listenSrc.includes("voiceschanged"));
+});
+
 test("markdown files and LICENSE contain zero banned em dashes (U+2014) and GA4 stays cookieless Zero-PII", () => {
   const mdFiles = walkFiles(repoDir).filter(
     (filePath) => filePath.endsWith(".md") || path.basename(filePath) === "LICENSE",

@@ -37,11 +37,18 @@ html {
 
 body {
   margin: 0;
-  min-width: 320px;
+  min-width: 0;
   background: var(--cream);
   color: var(--ink);
   line-height: 1.62;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Keep keyboard and hash navigation visible below the sticky header. */
+#main-content,
+.journey-card,
+.info-page-card {
+  scroll-margin-top: 92px;
 }
 
 button, input, select, textarea {
