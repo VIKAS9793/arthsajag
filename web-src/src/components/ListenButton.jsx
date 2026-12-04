@@ -20,17 +20,37 @@ export function ListenButton({
   routeKey = "home",
 }) {
   const [supported, setSupported] = useState(false);
+  const [supportChecked, setSupportChecked] = useState(false);
   const [speaking, setSpeaking] = useState(false);
   const [unavailable, setUnavailable] = useState(false);
   const [ttsMode, setTtsMode] = useState("");
 
   useEffect(() => {
-    setSupported(isSpeechSupported());
-    warmUpSpeechVoices();
-    return () => stopSpeaking();
+    const refreshSupport = () => {
+      const voices = warmUpSpeechVoices();
+      setSupported(isSpeechSupported() && voices.length > 0);
+      setSupportChecked(true);
+    };
+    refreshSupport();
+    const synth = typeof window !== "undefined" ? window.speechSynthesis : null;
+    synth?.addEventListener("voiceschanged", refreshSupport);
+    const supportTimer = typeof window !== "undefined" ? window.setTimeout(refreshSupport, 1800) : null;
+    return () => {
+      if (supportTimer !== null) window.clearTimeout(supportTimer);
+      synth?.removeEventListener("voiceschanged", refreshSupport);
+      stopSpeaking();
+    };
   }, []);
 
-  if (!supported || !text) return null;
+  if (!text || !supportChecked) return null;
+
+  if (!supported) {
+    return (
+      <span className="listen-btn-wrap no-print" role="status" aria-live="polite">
+        <small className="listen-unavailable">{copy.common.voiceUnavailable}</small>
+      </span>
+    );
+  }
 
   const handleToggle = (e) => {
     e.stopPropagation();

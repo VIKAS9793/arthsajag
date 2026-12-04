@@ -259,7 +259,7 @@ export function App({ initialRoute = null }) {
   return (
     <div className="app-shell">
       <a className="skip-link no-print" href="#main-content">
-        {copy.home.title}
+        {copy.common.skipToContent}
       </a>
 
       <header className="top-bar no-print">

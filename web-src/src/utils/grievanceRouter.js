@@ -1,7 +1,7 @@
 /**
  * Module: grievanceRouter.js
  * Purpose: Deterministic applicability triage and RB-IOS 2026 maintainability engine.
- *          Prevents misrouting illegal loan apps, court/SARFAESI notices, or non-RE loans
+ *          Prevents misrouting illegal loan apps, lender harassment, court/SARFAESI notices, or non-RE loans
  *          into generic 30-day Bank GRO loops, and checks CMS preconditions before escalation.
  */
 
@@ -24,8 +24,8 @@ export const URGENCY_FLAGS = Object.freeze({
 
 /**
  * Step 1: Mandatory Applicability Gate before displaying generic RBI recovery/grievance rules.
- * Safety-first ordering: physical threats/court notices and illegal-app extortion always take priority;
- * unknown or missing lender categories fail-safe into scoped abstention rather than assuming RBI RE scope.
+ * Safety-first ordering: physical threats/court notices take priority; blackmail is then separated by
+ * lender category so regulated lenders are not described as fake or unregistered apps.
  */
 export function evaluateApplicability({ lenderCategory, urgencyFlag = URGENCY_FLAGS.NONE } = {}) {
   if (
@@ -44,11 +44,50 @@ export function evaluateApplicability({ lenderCategory, urgencyFlag = URGENCY_FL
       inRbiOmbudsmanScope: false,
       severity: "urgent_legal",
       primaryPortals: portals,
-      supportPortals: [OFFICIAL_PORTALS.TELE_MANAS, OFFICIAL_PORTALS.KIRAN],
+      supportPortals: [OFFICIAL_PORTALS.TELE_MANAS],
     };
   }
 
-  if (urgencyFlag === URGENCY_FLAGS.BLACKMAIL_CONTACTS || lenderCategory === LENDER_CATEGORIES.UNREGISTERED_APP) {
+  if (urgencyFlag === URGENCY_FLAGS.BLACKMAIL_CONTACTS) {
+    if (
+      lenderCategory === LENDER_CATEGORIES.BANK_NBFC_CARD ||
+      lenderCategory === LENDER_CATEGORIES.REGULATED_DLA
+    ) {
+      return {
+        routeId: "REGULATED_HARASSMENT_EXIT",
+        inRbiOmbudsmanScope: false,
+        severity: "urgent_safety_regulated",
+        primaryPortals: [OFFICIAL_PORTALS.CYBERCRIME, OFFICIAL_PORTALS.RBI_CMS, OFFICIAL_PORTALS.NCH],
+        supportPortals: [OFFICIAL_PORTALS.TELE_MANAS],
+      };
+    }
+
+    if (lenderCategory === LENDER_CATEGORIES.MFI_COOP_INFORMAL) {
+      return {
+        routeId: "NON_RE_HARASSMENT_EXIT",
+        inRbiOmbudsmanScope: false,
+        severity: "urgent_safety_non_re",
+        primaryPortals: [OFFICIAL_PORTALS.CYBERCRIME, OFFICIAL_PORTALS.NCH, OFFICIAL_PORTALS.NALSA],
+        supportPortals: [OFFICIAL_PORTALS.TELE_MANAS],
+      };
+    }
+
+    if (lenderCategory === LENDER_CATEGORIES.UNREGISTERED_APP) {
+      return {
+        routeId: "ILLEGAL_APP_EXIT",
+        inRbiOmbudsmanScope: false,
+        severity: "urgent_safety_unregistered",
+        primaryPortals: [
+          OFFICIAL_PORTALS.CYBERCRIME,
+          OFFICIAL_PORTALS.SANCHAR_CHAKSHU,
+          OFFICIAL_PORTALS.RBI_SACHET,
+        ],
+        supportPortals: [OFFICIAL_PORTALS.TELE_MANAS],
+      };
+    }
+  }
+
+  if (lenderCategory === LENDER_CATEGORIES.UNREGISTERED_APP) {
     return {
       routeId: "ILLEGAL_APP_EXIT",
       inRbiOmbudsmanScope: false,
@@ -58,7 +97,7 @@ export function evaluateApplicability({ lenderCategory, urgencyFlag = URGENCY_FL
         OFFICIAL_PORTALS.SANCHAR_CHAKSHU,
         OFFICIAL_PORTALS.RBI_SACHET,
       ],
-      supportPortals: [OFFICIAL_PORTALS.TELE_MANAS, OFFICIAL_PORTALS.KIRAN],
+      supportPortals: [OFFICIAL_PORTALS.TELE_MANAS],
     };
   }
 

@@ -96,7 +96,6 @@ const HELPLINE_NUMBER_ALLOWLIST = new Set([
   "14448",
   "1915",
   "14416",
-  "18005990019",
   "18008914416",
 ]);
 

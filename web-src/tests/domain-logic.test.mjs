@@ -156,6 +156,49 @@ test("grievanceRouter enforces Applicability Gate safe exits and fail-safe unkno
   assert.equal(unknownLender.inRbiOmbudsmanScope, false);
 });
 
+test("evaluateApplicability keeps the complete 4x4 recovery matrix semantically separated", () => {
+  const lenders = Object.values(LENDER_CATEGORIES);
+  const urgencies = Object.values(URGENCY_FLAGS);
+  const routes = new Map();
+
+  for (const lenderCategory of lenders) {
+    for (const urgencyFlag of urgencies) {
+      const result = evaluateApplicability({ lenderCategory, urgencyFlag });
+      routes.set(`${lenderCategory}:${urgencyFlag}`, result.routeId);
+      assert.ok(result.primaryPortals.length > 0);
+      assert.ok(result.supportPortals.length > 0);
+      assert.ok(
+        result.supportPortals.every((portal) => portal.id !== "kiran"),
+        `Obsolete crisis support route found for ${lenderCategory}/${urgencyFlag}`,
+      );
+    }
+  }
+
+  for (const lenderCategory of [LENDER_CATEGORIES.BANK_NBFC_CARD, LENDER_CATEGORIES.REGULATED_DLA]) {
+    assert.equal(routes.get(`${lenderCategory}:${URGENCY_FLAGS.BLACKMAIL_CONTACTS}`), "REGULATED_HARASSMENT_EXIT");
+    assert.equal(routes.get(`${lenderCategory}:${URGENCY_FLAGS.NONE}`), "RBI_REGULATED_IN_SCOPE");
+  }
+  assert.equal(
+    routes.get(`${LENDER_CATEGORIES.MFI_COOP_INFORMAL}:${URGENCY_FLAGS.BLACKMAIL_CONTACTS}`),
+    "NON_RE_HARASSMENT_EXIT",
+  );
+  assert.equal(
+    routes.get(`${LENDER_CATEGORIES.UNREGISTERED_APP}:${URGENCY_FLAGS.BLACKMAIL_CONTACTS}`),
+    "ILLEGAL_APP_EXIT",
+  );
+
+  for (const lenderCategory of lenders) {
+    assert.equal(
+      routes.get(`${lenderCategory}:${URGENCY_FLAGS.PHYSICAL_THREAT_OR_POLICE_IMPERSONATION}`),
+      "LEGAL_SAFETY_EXIT",
+    );
+    assert.equal(
+      routes.get(`${lenderCategory}:${URGENCY_FLAGS.COURT_DRT_SARFAESI_NOTICE}`),
+      "LEGAL_SAFETY_EXIT",
+    );
+  }
+});
+
 test("evaluateMaintainability enforces RB-IOS 2026 30-day GRO, clamped days, and 90-day filing rules", () => {
   assert.equal(evaluateMaintainability({ groFiledInWriting: false }).status, "STEP_1_LENDER_GRO");
 

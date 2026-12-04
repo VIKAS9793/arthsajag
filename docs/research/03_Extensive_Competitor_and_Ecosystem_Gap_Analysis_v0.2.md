@@ -89,13 +89,13 @@ As recorded in the RBI Ombudsman Annual Report (FY2024-25), **109,946 out of ~29
 ---
 
 ### Category 7: Non-Profit Advocacy & Mental-Health Crisis Infrastructure
-**Representative Players:** *Moneylife Foundation (credit counselling clinics), AIFBF (`080-45888789`), Tele-MANAS (`14416`), KIRAN (`1800-599-0019`)*
+**Representative Players:** *Moneylife Foundation (credit counselling clinics), AIFBF (`080-45888789`), Tele-MANAS (`14416` / `1800-891-4416`)*
 
 | Aspect | Analysis |
 |---|---|
-| **What They Do Well** | Moneylife & AIFBF offer empathetic, neutral borrower guidance; Tele-MANAS & KIRAN offer 24/7 free multilingual crisis counseling. |
+| **What They Do Well** | Moneylife & AIFBF offer empathetic, neutral borrower guidance; Tele-MANAS offers free multilingual crisis counseling. |
 | **Unaddressed Gaps** | 1. **Scale & Discovery Gap:** Non-profit clinics have limited slots and require borrowers to already know they exist.<br>2. **Mental-Health Disconnect:** Borrowers spiraling under recovery threats search for *"how to stop loan harassment"* or *"police threat loan"*, not *"mental health helpline"*. Conversely, mental-health helplines cannot walk a borrower through RBI GRO/CMS evidence steps.<br>3. **No Shared Self-Serve Pre-Work:** Borrowers arrive at counsellors/clinics overwhelmed with scattered WhatsApp screenshots and no timeline. |
-| **How This Shapes ArthSajag** | 1. **Quiet, Non-Stigmatizing Crisis Safety Net:** Replaces alarming red top-bars with a calm, always-reachable **"Urgent Help"** drawer connecting **Tele-MANAS (`14416`) / KIRAN (`1800-599-0019`)** directly alongside **1930 Cybercrime** and **14448 RBI** at moments of acute harassment.<br>2. **Pre-Session Preparation Pack:** Generates a clean, printable/exportable **Borrower Situation & Incident Chronology Summary** (with a shared-device privacy warning) so if a user later calls an RBI FLC/CFL, Moneylife clinic, or DLSA lawyer, their facts are already organized. |
+| **How This Shapes ArthSajag** | 1. **Quiet, Non-Stigmatizing Crisis Safety Net:** Replaces alarming red top-bars with a calm, always-reachable **"Urgent Help"** drawer connecting **Tele-MANAS (`14416` / `1800-891-4416`)** directly alongside **1930 Cybercrime** and **14448 RBI** at moments of acute harassment.<br>2. **Pre-Session Preparation Pack:** Generates a clean, printable/exportable **Borrower Situation & Incident Chronology Summary** (with a shared-device privacy warning) so if a user later calls an RBI FLC/CFL, Moneylife clinic, or DLSA lawyer, their facts are already organized. |
 
 ---
 

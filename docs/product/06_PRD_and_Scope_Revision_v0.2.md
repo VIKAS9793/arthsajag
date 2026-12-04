@@ -38,7 +38,7 @@ This v0.2 revision defines **exact, verifiable product requirements** shaped dir
 
 ### Core Platform & Shell
 - **FR-201 (Situation-First Entry):** Above-the-fold 4-situation branching cards + a 2-question helper (*"Are you thinking of a new loan, paying existing ones, struggling to pay, or dealing with recovery/complaints?"*).
-- **FR-202 (Urgent Support Drawer):** Quiet header/support button opening **Tele-MANAS (`14416`)**, **KIRAN (`1800-599-0019`)**, **Cybercrime (`1930`)**, **RBI Ombudsman (`14448`)**, and **NCH (`1915`)** with calm, non-judgmental copy (replacing dark `#2a1512` top alarm bars).
+ - **FR-202 (Urgent Support Drawer):** Quiet header/support button opening **Tele-MANAS (`14416` / `1800-891-4416`)**, **Cybercrime (`1930`)**, **RBI Ombudsman (`14448`)**, and **NCH (`1915`)** with calm, non-judgmental copy (replacing dark `#2a1512` top alarm bars).
 - **FR-203 (Portable Governance Metadata Engine):** Every regulatory card/step reads structured rule metadata (`issuingAuthority`, `entityScope`, `productScope`, `effectiveFrom`, `effectiveTo`, `lastVerifiedDate`, `officialUrl`, `exceptions`) and automatically displays a staleness notice if `today > effectiveTo` (specifically guarding the **1 January 2027 RBI Responsible Business Conduct amendments**).
 
 ### Journey 1: Before You Borrow (`Learn → Understand → Check → Prepare → Next Step`)
