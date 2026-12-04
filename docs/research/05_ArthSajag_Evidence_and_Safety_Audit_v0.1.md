@@ -31,6 +31,7 @@ The implementation addresses these issues in English, Hindi, and Marathi, and ad
 | E9 | Fresh live Hindi and Marathi captures at 320px and 390px | Medium for inspected viewport behavior | Found 320px overflow and language-specific copy risks; does not establish device-wide accessibility |
 | E10 | Current RBI digital-lending, KFS, prepayment, Ombudsman, credit-report, and Tele-MANAS sources | High for source-specific claims | Supports qualification and current-source checks, not legal advice |
 | E11 | Local remediation browser matrix on 2026-12-04: 27 route/viewport checks, 16 recovery combinations, core journey smoke paths, focus/hash checks, and supported/unsupported/delayed voice states | High for implemented behavior | Confirms the local build only; does not establish public deployment or user comprehension |
+| E12 | Fresh local Before Borrowing terminal-state reproduction on 2026-12-04, including screenshot and DOM snapshot | High for visible interaction behavior | Confirmed the final control was disabled while styled as a primary Next step; does not establish user confusion without participant evidence |
 
 No raw personal or financial data was added to the repository.
 
@@ -44,6 +45,7 @@ No raw personal or financial data was added to the repository.
 - The deployed Recovery page displayed copy equating RBI CMS filing with “cms.rbi.org.in / 14448”.
 - The source uses ephemeral in-page tools and existing privacy and guardrail tests.
 - The source correction changes localized copy, the skip-link label, recovery routing, responsive target behavior, listen-state handling, and regression tests.
+- The Before Borrowing journey has four in-page steps; its final step previously exposed a disabled button labeled “Next step” even though no fifth step existed.
 
 ### Assumptions
 
@@ -107,6 +109,14 @@ No raw personal or financial data was added to the repository.
 
 **Validation:** Local browser checks cover 1280px, 390px, and 320px in all three locales with no horizontal overflow or console errors; public deployment verification remains pending.
 
+### Finding A3: Final Before Borrowing action looked enabled but was a dead end
+
+**Evidence:** A fresh local browser snapshot and screenshot at Step 4 of 4 showed a green primary “Next step” control with `disabled=true`. Clicking it produced no state change, and no fifth step existed.
+
+**Fix:** Replaced the misleading disabled control with an active, localized “Pick another problem” action that returns to the situation chooser. The same component now provides the correct Hindi and Marathi terminal actions.
+
+**Validation:** Browser checks confirmed Steps 1-3 advance and the final action returns to `/`, `/hi/`, and `/mr/` respectively. The terminal action is covered by a source guardrail.
+
 ### Finding S3: High-stakes copy exceeded evidence
 
 **Evidence:** The product used broad statements about KFS applicability, prepayment charges, GST, flat-rate cost multiples, credit-card APRs, CIBIL settlement outcomes, due-date changes, app permissions, penal charges, and complaint counts.
@@ -145,6 +155,7 @@ Behavioral validation is a release blocker for any claim that the product is eff
 | P1 | Remove unverified KIRAN number and use verified Tele-MANAS support | Implemented and verified in content, rules, allowlists, and scans |
 | P1 | Use explicit localized skip-link label | Implemented and verified in source, focus check, and all locale packs |
 | P1 | Fix 320px overflow and sticky-header target visibility | Implemented and verified locally at 320px and 390px; public deployment pending |
+| P1 | Replace the misleading final Before Borrowing Next step with a real terminal action | Implemented and verified in English, Hindi, and Marathi; public deployment pending |
 | P1 | Qualify high-stakes financial, regulatory, privacy, and credit-report claims | Implemented and verified in all three packs and source scans |
 | P1 | Run the four journey participant scenarios | Unresolved; sessions not supplied |
 | P1 | Complete keyboard, mobile-width, read-aloud, focus, contrast, and runtime privacy checks | Keyboard, mobile-width, read-aloud, focus, and runtime scans pass locally; contrast and representative assistive-technology checks remain pending |

@@ -183,11 +183,15 @@ test("accessibility and RBI contact-centre copy remains explicit across all lang
   const analyticsSrc = readFileSync(path.join(rootDir, "src", "utils", "analytics.js"), "utf8");
   const stylesSrc = readFileSync(path.join(rootDir, "src", "styles.css"), "utf8");
   const listenSrc = readFileSync(path.join(rootDir, "src", "components", "ListenButton.jsx"), "utf8");
+  const borrowSrc = readFileSync(path.join(rootDir, "src", "components", "BorrowSmartCalculator.jsx"), "utf8");
   assert.ok(!rulesPackSrc.includes("1800-599-0019"));
   assert.ok(!analyticsSrc.includes("18005990019"));
   assert.ok(stylesSrc.includes("min-width: 0"));
   assert.ok(stylesSrc.includes("scroll-margin-top: 92px"));
   assert.ok(listenSrc.includes("voiceschanged"));
+  assert.ok(borrowSrc.includes("step === j.steps.length - 1 ?"), "Final Borrowing step must have a real terminal action");
+  assert.ok(borrowSrc.includes("copy.common.backToSituations"), "Final Borrowing step must offer a localized exit path");
+  assert.ok(borrowSrc.includes('onNavigate?.("home")'), "Final Borrowing exit must return to the situation chooser");
 });
 
 test("markdown files and LICENSE contain zero banned em dashes (U+2014) and GA4 stays cookieless Zero-PII", () => {

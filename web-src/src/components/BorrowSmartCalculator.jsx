@@ -664,15 +664,25 @@ export function BorrowSmartCalculator({
         <span>
           {copy.common.stepLabel} {step + 1} {copy.common.ofLabel} {j.steps.length}
         </span>
-        <button
-          type="button"
-          className="btn-primary"
-          disabled={step === j.steps.length - 1}
-          onClick={() => handleSelectStep(Math.min(j.steps.length - 1, step + 1))}
-        >
-          <span>{copy.common.nextStep}</span>
-          <ArrowForwardIcon size={17} />
-        </button>
+        {step === j.steps.length - 1 ? (
+          <button
+            type="button"
+            className="btn-primary"
+            onClick={() => onNavigate?.("home")}
+          >
+            <span>{copy.common.backToSituations}</span>
+            <ArrowForwardIcon size={17} />
+          </button>
+        ) : (
+          <button
+            type="button"
+            className="btn-primary"
+            onClick={() => handleSelectStep(Math.min(j.steps.length - 1, step + 1))}
+          >
+            <span>{copy.common.nextStep}</span>
+            <ArrowForwardIcon size={17} />
+          </button>
+        )}
       </div>
 
       <SourceCaveatStrip
